@@ -198,7 +198,7 @@ function draw(){
   const t=G.t,ox=OX,shake=G.shake>0?Math.round(Math.sin(t*90)*3*G.shake/.3):0,whole=Math.floor(G.cam),cam=whole+shake,Y=w=>w-cam;
   if(!lite||(turn=(turn+1)%3)===0)heavens(t,ox);
   // The tower is painted on whole game pixels, then its layer slides by the rest in screen pixels, so the climb scrolls smoothly.
-  const d=devicePixelRatio||1,rest=Math.round((G.cam-whole)*S*d)/d;if(rest!==slid){slid=rest;cv.style.transform=`translate3d(0,${-rest}px,0)`}
+  const d=pane.dots,rest=Math.round((G.cam-whole)*S*d)/d;if(rest!==slid){slid=rest;cv.style.transform=`translate3d(0,${-rest}px,0)`}
   g=towerG;g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H+1);
   // island foot
   if(Y(-70)<H){

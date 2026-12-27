@@ -35,7 +35,7 @@ function title(){
   const r=save.run,b=best(),next=HATS[hatFor(b)+1];
   $('go').textContent=r?'Continue':'Start climbing';$('fresh').hidden=!r;wealth();
   $('ti').textContent=r?`Tower ${r.n}, ${ZONES[r.cp].toLowerCase()}\n${num(r.score)} points so far`:b?`Best ${num(b)}`+(next?`\n${next.name} at ${num(next.s)}`:''):'Hot soup is rising.\nHow high can you climb?';
-  $('mcrab').className=canBuy()?'new':'';$('mgoals').className=save.proud?'new':'';$('daily').hidden=!ready();$('daily').className=dayNow().tries?'':'new';$('mrace').hidden=!linked();badge();
+  $('mcrab').className=canBuy()?'new':'';$('mgoals').className=save.proud?'new':'';$('daily').hidden=!ready();$('daily').className=dayNow().tries?'':'new';$('mrace').hidden=false;badge();
 }
 
 /* ---------- sheets: wardrobe, goals, friends, scores, settings, privacy ---------- */
@@ -222,12 +222,12 @@ function browse(e,box){
   else if(hit){e.preventDefault();keyed(true);const f=favourite(box);i>=0?at.click():box===$('title')?f?.click():f?.focus()}
 }
 function walk(box,at,l,[dx,dy]){
-  const mid=r=>[r.left+r.width/2,r.top+r.height/2],own=at.getBoundingClientRect(),[x,y]=mid(own);let to=null,near=1e9;
-  for(const b of l){const r=b.getBoundingClientRect(),[u,v]=mid(r);if(dx&&(r.bottom<=own.top||r.top>=own.bottom)||dy>0&&b===$('shut'))continue;   // left and right stay in the row, and the cross stays at the top
+  const mid=r=>[r.left+r.width/2,r.top+r.height/2],own=pane.box(at),[x,y]=mid(own);let to=null,near=1e9;
+  for(const b of l){const r=pane.box(b),[u,v]=mid(r);if(dx&&(r.bottom<=own.top||r.top>=own.bottom)||dy>0&&b===$('shut'))continue;   // left and right stay in the row, and the cross stays at the top
     const far=(u-x)*dx+(v-y)*dy,off=Math.abs((u-x)*dy)+Math.abs((v-y)*dx);if(far>4&&far+off*2<near){near=far+off*2;to=b}}
   if(dy)for(const page of[$('ranks'),box]){                          // is there more to read before the next button?
-    const r=page.getBoundingClientRect(),top=r.top+(page===$('sheet')?$('shut').parentElement.offsetHeight:0),room=dy>0?page.scrollHeight-page.clientHeight-page.scrollTop:page.scrollTop;
-    const unseen=()=>{const t=to?.getBoundingClientRect();return!t||(dy>0?t.bottom>r.bottom:t.top<top)};
+    const r=pane.box(page),top=r.top+(page===$('sheet')?$('shut').parentElement.offsetHeight:0),room=dy>0?page.scrollHeight-page.clientHeight-page.scrollTop:page.scrollTop;
+    const unseen=()=>{const t=to&&pane.box(to);return!t||(dy>0?t.bottom>r.bottom:t.top<top)};
     if(r.height&&room>2&&unseen()){page.scrollTop+=dy*Math.min(room,120);if(unseen())return}
   }
   to?.focus({preventScroll:true});
@@ -282,7 +282,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 // Sky and sea fill the whole screen. The tower and everything to read or press keep to the safe area, wherever the camera is.
 const box=cv.parentNode;
 function size(){
-  const d=devicePixelRatio||1,w=innerWidth,h=innerHeight;ROOM=box?.clientWidth||w;PORT=box?.offsetLeft||0;
+  const{w,h,dots:d}=pane;ROOM=box?.clientWidth||w;PORT=box?.offsetLeft||0;
   S=Math.max(1,Math.floor(Math.min(ROOM/182,h/214)*d)/d);
   W=Math.ceil(w/S);H=Math.ceil(h/S);OX=Math.round((W-TW)/2+(PORT*2+ROOM-w)/2/S);const c=$('s');c.width=cv.width=W;c.height=H;cv.height=H+1;slid=-1;gauged='';
   c.style.width=cv.style.width=W*S+'px';c.style.height=H*S+'px';cv.style.height=(H+1)*S+'px';
@@ -296,15 +296,15 @@ function size(){
   if(level)G.cam=camGoal();
 }
 // Nobody has a thumb free while they turn the device, or open and close a folding one. So the climb waits, unless friends are racing on.
-let shape=[innerWidth,innerHeight];
+let shape=[pane.w,pane.h];
 addEventListener('resize',()=>{
-  const[a,b]=shape,w=innerWidth,h=innerHeight;shape=[w,h];size();
+  const[a,b]=shape,{w,h}=pane;shape=[w,h];size();
   if(!race.on&&(a>b!==w>h||Math.abs(w*h/(a*b)-1)>.2))pause();
 });
 // iOS reports the camera and the home bar a moment after the page starts, and without a resize. `edge` is as big as they are.
 let edges='0,0,0,0';
 if(window.ResizeObserver){
-  const watch=new ResizeObserver(()=>{const e=$('edge'),k=[e.offsetWidth,e.offsetHeight,box.offsetLeft,innerWidth-box.offsetLeft-box.clientWidth].join();if(k!==edges){edges=k;size()}});
+  const watch=new ResizeObserver(()=>{const e=$('edge'),k=[e.offsetWidth,e.offsetHeight,box.offsetLeft,pane.w-box.offsetLeft-box.clientWidth].join();if(k!==edges){edges=k;size()}});
   watch.observe($('edge'));watch.observe(box);
 }
 
@@ -325,7 +325,14 @@ function guard(gap){
   rest=looks?.5:2;if(looks)looks--;
   if(blank()){revive();futile=blank()?futile+1:0}
 }
-const icons=()=>{for(const k of['pearl','mini','star','cup','duo'])document.documentElement.style?.setProperty('--'+k,`url(${SPR[k].toDataURL()})`)};
+// The small pictures on buttons go to the style sheet as squares of colour. Browsers that hide people from trackers would hand out noise if
+// the page read them back from a canvas.
+const squares=({rows,rim,pal,width,height})=>{
+  const at=new Map(),put=(a,b,ink)=>rows.forEach((r,j)=>[...r].forEach((q,i)=>{if(q!=='.')at.set(`${i+a} ${j+b}`,ink||pal[q])})),by={};
+  if(rim)for(const[a,b]of[[0,1],[2,1],[1,0],[1,2]])put(a,b,PAL.K);put(rim,rim);for(const[xy,ink]of at)by[ink]=(by[ink]||'')+`M${xy}h1v1h-1z`;
+  return`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" shape-rendering="crispEdges">${Object.entries(by).map(([ink,d])=>`<path fill="${ink}" d="${d}"/>`).join('')}</svg>`;
+};
+const icons=()=>{for(const k of['pearl','mini','star','cup','duo'])document.documentElement.style?.setProperty('--'+k,`url("data:image/svg+xml,${encodeURIComponent(squares(SPR[k]))}")`)};
 let last=0,acc=0,slow=0,calmFor=0,halves=0,late=.024;
 // The safety net: if frames keep arriving late, decorations go first. They come back after a good stretch.
 function keepUp(dt){
@@ -362,12 +369,12 @@ function frame(now){
 let shift=null;
 document.addEventListener('visibilitychange',()=>{
   if(!document.hidden||!race.state){shift?.terminate();shift=null;return}
-  try{shift||=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'])));shift.onmessage=()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;for(let n=Math.round(dt*120);n-->0;)step(1/120)}}catch(e){}
+  try{shift=shift||new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'])));shift.onmessage=()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;for(let n=Math.round(dt*120);n-->0;)step(1/120)}}catch(e){}
 });
 const atGround=()=>{const c=G.cp;if(c){place(0);G.cp=c}};       // the title always shows the foot of the tower
 // The logo glides from where the loading screen left it to its place on the title. The app calls this when the loading screen lifts.
-function enter(mid=innerHeight/2){
-  if(arrived)return;arrived=true;const l=$('logo'),r=l.getBoundingClientRect();
+function enter(mid=pane.h/2){
+  if(arrived)return;arrived=true;const l=$('logo'),r=pane.box(l);
   if(!calm&&r.width){l.style.transition='none';l.style.transform=`translateY(${mid-r.top-r.height/2}px) scale(${256/r.width})`;l.offsetWidth;l.style.transition='';l.style.transform=''}
   $('title').classList.add('in');audio();rank('title');grant();
 }

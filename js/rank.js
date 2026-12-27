@@ -23,7 +23,7 @@ function signedIn(news){
 // Game Center does not always answer. After 15 seconds the player can try again.
 function patience(){
   if(club.state!=='wait'){clearTimeout(club.clock);club.clock=0}
-  else club.clock||=setTimeout(()=>{club.clock=0;club.state='failed';badge();if(view==='scores')scores()},15000);
+  else club.clock=club.clock||setTimeout(()=>{club.clock=0;club.state='failed';badge();if(view==='scores')scores()},15000);
 }
 // The button at the top of the title: the way in, or the player's place in the world.
 function badge(){

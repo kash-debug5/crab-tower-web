@@ -32,7 +32,7 @@ export async function browser(port=9340,more=[]){
       else if(m.method==='Log.entryAdded'&&/error|warning/.test(m.params.entry.level))logs.push('LOG '+m.params.entry.level+' '+m.params.entry.text+' '+(m.params.entry.url||''))};
     const cmd=(method,params={})=>new Promise(r=>{const n=++id,T=setTimeout(()=>{logs.push('STUCK '+method+' '+JSON.stringify(params).slice(0,90));r({})},9000);pend[n]=m=>{clearTimeout(T);r(m)};ws.send(JSON.stringify({id:n,method,params}))});
     for(const c of['Runtime.enable','Page.enable','Log.enable','Network.enable'])await cmd(c);
-    await cmd('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:scale,mobile:touch});if(touch)await cmd('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});if(ua)await cmd('Emulation.setUserAgentOverride',{userAgent:ua});
+    await cmd('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:scale,mobile:touch});if(touch)await cmd('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});if(ua)await cmd('Emulation.setUserAgentOverride',ua.userAgent?ua:{userAgent:ua});
     if(save||before)await cmd('Page.addScriptToEvaluateOnNewDocument',{source:before+(save?`;if(!sessionStorage.seeded){sessionStorage.seeded=1;localStorage.setItem('crabtower.v1',${JSON.stringify(JSON.stringify(save))})}`:'')});
     if(slow>1)await cmd('Emulation.setCPUThrottlingRate',{rate:slow});await cmd('Page.navigate',{url});if(wait)await nap(wait);
     const run=async s=>{const r=await cmd('Runtime.evaluate',{expression:s,awaitPromise:true,returnByValue:true});if(r.result?.exceptionDetails)logs.push('RUN '+r.result.exceptionDetails.exception?.description);return r.result?.result?.value};

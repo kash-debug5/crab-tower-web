@@ -109,7 +109,7 @@ function chatter(dt){
     const fresh=talk.seen<0;if(fresh){e.className=G.mode==='title'?'':'low';e.style.left=e.style.marginBottom=''}
     talk.seen=n;$('sa').textContent=talk.s.slice(0,n);$('sb').textContent=talk.s.slice(n);if(fresh)$('sc').textContent='';if(fresh)e.setAttribute('aria-label',talk.s);e.hidden=!show;
     if(fresh&&G.mode==='title'){                                  // on a short phone a long joke slides down a little, so the buttons stay free
-      talk.w=e.offsetWidth||0;e.style.marginBottom=-Math.max(0,Math.ceil($('go').getBoundingClientRect().bottom+14-e.getBoundingClientRect().top))+'px'}
+      talk.w=e.offsetWidth||0;e.style.marginBottom=-Math.max(0,Math.ceil(pane.box($('go')).bottom+14-pane.box(e).top))+'px'}
   }
   e.hidden=!show;
   if(show&&G.mode==='title'){const w=talk.w,x=(OX+p.x)*S-PORT,l=clamp(x-w/2,12,Math.max(12,ROOM-w-12));e.style.left=l+'px';e.style.setProperty?.('--tail',clamp(x-l,22,Math.max(22,w-22))+'px')}

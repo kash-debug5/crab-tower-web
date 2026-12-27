@@ -14,7 +14,7 @@ const BEHIND=[.12,.35];                      // friends are shown this many seco
 const race={state:'',host:false,me:0,crew:[],others:[],code:'',typed:'',past:'',again:false,link:0,nobody:false,misses:0,tally:new Map(),long:false,trouble:'',who:'',quote:'',knock:0,on:false,done:false,menu:false,n:0,count:0,tick:0,quiet:0,soup:0,frost:0,claims:[],verdict:0,claimed:false,winner:-1,order:[],show:0,place:1,last:null,yell:null};
 // Two devices can only race with the same towers and the same lines, so each sends this mark of its version along.
 let mark='';
-const version=()=>mark||=(()=>{let h=7;const s=JSON.stringify([SHOUTS,NAMES,[1,4,8].map(n=>build(n).pl)]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
+const version=()=>mark=mark||(()=>{let h=7;const s=JSON.stringify([SHOUTS,NAMES,[1,4,8].map(n=>build(n).pl)]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
 const linked=()=>meet.able;
 const all=m=>meet.all(m),to=(link,m)=>meet.to(link,m);
 const crabNo=id=>race.crew.find(q=>q.id===id),nameOf=q=>q?NAMES[q.name]:'Your friend';
@@ -43,9 +43,11 @@ try{
 const TROUBLE={
   nobody:'There is no game with this code.\nPlease check it with your friend.',answer:'That game did not answer.\nPlease try again.',lost:'The connection was lost.',left:'{who} left, so the game is over.',empty:'Everybody has left.',
   full:'That game is full.',version:'Your friend has another version of Crab Tower.\nPlease reload the page, both of you.',
-  blocked:'Your networks keep the two of you apart.\nTry it on the same Wi-Fi, or switch one of you to another network.'};
+  blocked:'Your networks keep the two of you apart.\nTry it on the same Wi-Fi, or switch one of you to another network.',
+  unable:'This browser cannot connect friends.\nPlease open the game in another one.'};
 const spaced=code=>code.slice(0,3)+' '+code.slice(3);
 function enterLobby(){
+  if(!linked())race.trouble='unable';
   if(!(save.name>=0)){save.name=Math.floor(Math.random()*NAMES.length);store()}
   if(!race.state)race.state='look';lobby();
 }
@@ -57,7 +59,7 @@ function quit(){
 function address(code,key){if(acting)return;stash('host',key?code+' '+key:'');try{history.replaceState(null,'',location.pathname+(code?'?game='+code:''))}catch(e){}}
 // Somebody followed an invitation, or loaded the page again in the middle of a game.
 function invited(){
-  const code=/[?&]game=(\d{6})\b/.exec(location.search)?.[1];if(!code||!linked())return false;
+  const code=/[?&]game=(\d{6})\b/.exec(location.search)?.[1];if(!code)return false;if(!linked()){sheet('race');return true}
   const[mine,key]=stash('host').split(' ');sheet('race');mine===code&&key?openRoom({code,key}):join(code);return true;
 }
 // who is in the race
@@ -153,7 +155,7 @@ function lobby(){
     state==='join'?misses>1?dark:race.nobody?race.again?'Your friend is away for a moment.\nI keep knocking...':'There is no game with this code right now.\nI keep knocking...':race.again?'The connection was lost.\nGetting you back in...':'Knocking on the door...':
     host?alone?!code||misses>1?misses>1?dark:'Getting a code for you...':'Send your friends this code.\nThey tap Friends, then Enter a code.':'Land on a friend who stands still and you bounce sky-high!':
     race.busy?"They're racing right now.\nYou are in the next one!":`Waiting for ${lead} to start.\nLand on a friend who stands still and you bounce sky-high!`;
-  $('moves').hidden=state==='dial'||room&&!host;$('open').hidden=!(state==='look'||room&&host);$('open').textContent=room?'Start':'New game';$('open').disabled=room&&alone;
+  $('moves').hidden=!linked()||state==='dial'||room&&!host;$('open').hidden=!(state==='look'||room&&host);$('open').textContent=room?'Start':'New game';$('open').disabled=room&&alone;
   $('other').hidden=state!=='look'&&state!=='join';$('other').textContent=state==='join'?'Change the code':'Enter a code';
 }
 // the button beside it: from the start to typing, and from knocking back to typing
@@ -391,5 +393,5 @@ function signs(Y){
   }
   const o=race.yell;if(!o)return;const e=$('yell'),busy=!$('say').hidden||race.quiet>2.5;
   if(e.hidden!==busy)e.hidden=busy;
-  if(!busy)o.end||=G.t+o.t;if(G.mode!=='play'||G.t>(o.end||o.late)){race.yell=null;e.hidden=true}
+  if(!busy)o.end=o.end||G.t+o.t;if(G.mode!=='play'||G.t>(o.end||o.late)){race.yell=null;e.hidden=true}
 }

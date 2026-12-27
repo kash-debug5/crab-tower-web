@@ -18,6 +18,15 @@ python3 -m http.server 8440
 Then open `http://localhost:8440` on the computer. On a phone in the same Wi-Fi, open `http://` followed by the address of the
 computer and `:8440`, for example `http://192.168.1.20:8440`.
 
+## Browsers
+
+The game is made for Chrome, Edge, Opera, Brave, Firefox and Safari from 2021 or later, on computers, phones and tablets, and for
+Samsung Internet and the many other Android browsers that are built like Chrome.
+
+Double taps, two fingers, the trackpad and the keys for zooming cannot enlarge the page while you play. If a browser zooms all the
+same, the game puts itself right. In a very small window, or after somebody enlarged the page in the menu of the browser,
+everything is drawn smaller and stays in view. On a very large screen, buttons and letters are drawn larger.
+
 ## Play with friends
 
 Up to four crabs race to the lamp, everybody on their own device.
@@ -70,7 +79,7 @@ Write its address at the top of `js/meet.js`.
 | Folder or file | What it holds |
 |---|---|
 | `js` | The game. `jokes.js` holds everything he says, `meet.js` connects friends, `race.js` runs the races, `privacy.js` holds the privacy page. |
-| `web` | What belongs to the browser: loading screen, age check, voice, key guide, full screen, installing. |
+| `web` | What belongs to the browser: the page that cannot be zoomed (`steady.js`), loading screen, age check, voice, key guide, full screen, installing. |
 | `voice` | His recordings, one for every line. |
 | `index.html`, `style.css`, `font.css`, `logo.png`, `icons`, `manifest.webmanifest` | The page and its looks. |
 | `sw.js` | Keeps the game in the browser. Made by `tools/build.mjs`. |
@@ -90,9 +99,15 @@ node tools/build.mjs
 It gives the files new version marks, so every browser gets the new version at the next visit. Two friends can only race each
 other with the same version. The game tells them to reload if theirs differ.
 
-To test races, the age check and the pages on many screen sizes, run this. It needs Node 22 or later and Google Chrome, and takes
-about four minutes:
+To test races, the age check, zooming and the whole game on 45 kinds of phones, tablets and computers, run this. It needs Node 22
+or later and Google Chrome, and takes about nine minutes:
 
 ```bash
 node tools/playtest.mjs
+```
+
+The same tests run in Brave, Edge and Opera if you say where to find them:
+
+```bash
+CHROME="/Applications/Brave Browser.app/Contents/MacOS/Brave Browser" node tools/playtest.mjs
 ```

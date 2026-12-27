@@ -4,7 +4,7 @@
 <!-- After a change to any file run tools/build.mjs: it renews the marks behind the file names -->
 <meta charset="utf-8">
 <title>Crab Tower</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="description" content="For adults only. A pixel crab, a tall tower and soup that keeps rising. He swears, he tells filthy jokes, and you can race your friends with a code. Free, without ads, on phones, tablets and computers.">
 <meta name="rating" content="adult">
 <meta name="theme-color" content="#2fa9bd">
@@ -30,11 +30,11 @@ window.addEventListener('error',function(e){
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" as="image" href="web/scene.png?v=8159c637b6">
 <link rel="stylesheet" href="font.css?v=d6c35bceeb">
-<link rel="stylesheet" href="style.css?v=b49b96911f">
-<link rel="stylesheet" href="web/web.css?v=7c9b7aef14">
+<link rel="stylesheet" href="style.css?v=e7e2632b5a">
+<link rel="stylesheet" href="web/web.css?v=2c0791a13f">
 </head>
 <body>
-<div id="load" role="progressbar" aria-label="Loading Crab Tower" aria-valuemin="0" aria-valuemax="100" data-parts="22">
+<div id="load" role="progressbar" aria-label="Loading Crab Tower" aria-valuemin="0" aria-valuemax="100" data-parts="23">
   <canvas id="lc" data-scene="web/scene.png?v=8159c637b6" aria-hidden="true"></canvas>
   <p id="tip"></p>
   <button id="begin" class="go" hidden>Play</button>
@@ -125,25 +125,26 @@ Your scores, pearls, outfits and ghost in this browser will be gone for good.</p
 </div>
 </main>
 
-<script src="web/browser.js?v=5efbe441b0"></script>
-<script src="js/core.js?v=89a427208f"></script>
+<script src="web/steady.js?v=d12daf93b5"></script>
+<script src="web/browser.js?v=6725014cd2"></script>
+<script src="js/core.js?v=b74f5410cf"></script>
 <script src="js/crab.js?v=5b6cb7dc30"></script>
 <script src="js/level.js?v=05d96c2739"></script>
 <script src="js/state.js?v=88df295c0e"></script>
 <script src="js/sound.js?v=534af7bca9"></script>
 <script src="js/play.js?v=868064de94"></script>
-<script src="js/draw.js?v=aea2b3b077"></script>
+<script src="js/draw.js?v=07b05395a4"></script>
 <script src="js/jokes.js?v=18b6db64ce"></script>
-<script src="js/talk.js?v=4dfb71180b"></script>
-<script src="js/rank.js?v=dfb938f767"></script>
-<script src="js/meet.js?v=c10829314c"></script>
-<script src="js/race.js?v=9149cda8c0"></script>
+<script src="js/talk.js?v=796c00e0c9"></script>
+<script src="js/rank.js?v=9f90198465"></script>
+<script src="js/meet.js?v=307808c95e"></script>
+<script src="js/race.js?v=ffa2fb86e5"></script>
 <script src="js/ghost.js?v=16b48979d6"></script>
 <script src="js/daily.js?v=fcdff5cb56"></script>
 <script src="js/feats.js?v=d3014a22cf"></script>
 <script src="js/privacy.js?v=f85698c84c"></script>
-<script src="js/ui.js?v=a48cdc9c79"></script>
-<script src="web/site.js?v=b9568e3186"></script>
+<script src="js/ui.js?v=543024ad34"></script>
+<script src="web/site.js?v=3ad7b97942"></script>
 <script>
 if(window.crabLost||!window.crabReady)(function(){
   var load=document.getElementById('load'),tip=document.getElementById('tip');load.className='lost';load.removeAttribute('role');document.getElementById('lc').style.display='none';

@@ -14,8 +14,8 @@
   const guide=$('guide');
   function hang(){
     guide.hidden=touch||!arrived||!(G.mode==='title'&&!view||G.mode==='pause');if(guide.hidden)return;
-    const free=G.mode==='pause'?Math.min(OX*S,$('end').getBoundingClientRect().left):OX*S;let w=0;
-    for(const k of innerHeight<900?['','slim']:['big','','slim']){guide.className=k;w=guide.offsetWidth;if(w+24<=free)break}
+    const free=G.mode==='pause'?Math.min(OX*S,pane.box($('end')).left):OX*S;let w=0;
+    for(const k of pane.h<900?['','slim']:['big','','slim']){guide.className=k;w=guide.offsetWidth;if(w+24<=free)break}
     guide.hidden=w+24>free;guide.style.left=Math.round((free-w)/2)-PORT+'px';
   }
   for(const f of['ui','sheet','size','enter'])after(f,hang);

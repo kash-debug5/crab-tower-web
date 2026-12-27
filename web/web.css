@@ -2,24 +2,26 @@
    Everything else is in style.css. */
 /* some browsers darken pages by themselves at night; this one has its own colours */
 :root{color-scheme:only light}
-html{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 /* the page never scrolls or bounces, and it follows the browser's bars when they come and go */
-body{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;overscroll-behavior:none}
+body{position:fixed;left:0;top:0;width:100%;height:100vh;height:100dvh;transform-origin:0 0;overscroll-behavior:none}
 button{-webkit-tap-highlight-color:transparent}
+/* When the page draws itself smaller (steady.js), Safari puts rows that stick to an edge in the wrong place. There they are ordinary rows. */
+@supports (font:-apple-system-body){.scaled #moves,.scaled #end .row,.scaled #sheet header{position:relative;top:0;bottom:0}}
 .nomouse,.nomouse *{cursor:none!important}
 
 /* the loading screen: a picture that is painted by browser.js, a tip, and a button once everything is here */
-#load{position:fixed;inset:0;z-index:9;overflow:hidden;background:#2fa9bd;color:#fff;text-align:center;text-shadow:var(--line);cursor:pointer}
+#load{position:fixed;top:0;right:0;bottom:0;left:0;z-index:9;overflow:hidden;background:#2fa9bd;color:#fff;text-align:center;text-shadow:var(--line);cursor:pointer}
 #load.off{opacity:0;pointer-events:none;transition:opacity .4s}
-#lc{position:absolute;image-rendering:pixelated}
+#lc{position:absolute;image-rendering:crisp-edges;image-rendering:pixelated}
 #tip{position:absolute;left:16px;right:16px;top:calc(var(--mid,50%) + 222px);margin:0;text-wrap:balance}
 #load.set #tip{top:calc(var(--mid,50%) + 238px)}#load.low #tip{display:none}
 #begin{position:absolute;left:50%;top:calc(var(--mid,50%) + 168px);transform:translateX(-50%);min-width:168px;text-shadow:none}
 /* the question before the game: nobody under 18 gets in */
-#load.ask{cursor:default}#load.ask::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(24,12,40,.6)}#load.ask #tip,#load.ask #begin{display:none}
+#load.ask{cursor:default}#load.ask::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;z-index:1;background:rgba(24,12,40,.6)}#load.ask #tip,#load.ask #begin{display:none}
 #adults{top:50%;transform:translate(-50%,-50%);z-index:2;max-height:calc(100% - 24px);color:var(--ink);text-shadow:none}#adults p{white-space:pre-line}
 #picks{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px}#picks:empty{display:none}#picks button{min-height:56px}#adults #mind{display:flex;justify-content:space-between;align-items:center;gap:12px;width:calc(100% - 8px);min-height:52px;margin:18px 4px 4px;text-align:left}#mind b{flex:none}#mind.on b{color:var(--red)}
-#load noscript{position:absolute;inset:auto 16px 32px}
+#load noscript{position:absolute;left:16px;right:16px;bottom:32px}
 
 /* the keys, on the sky beside the tower */
 #guide{position:absolute;top:calc(max(14px,var(--st) + 4px) + 58px);width:max-content;padding:12px 16px 14px;background:var(--shell);box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
@@ -32,8 +34,8 @@ button{-webkit-tap-highlight-color:transparent}
 #guide.slim .more{display:none}#guide span{display:contents}
 
 /* a phone on its side: the tower is tall, so the game waits until the phone is upright again */
-#turn{display:none;position:fixed;inset:0;z-index:10;place-content:center;justify-items:center;gap:22px;padding:16px;background:var(--teal);color:#fff;font-size:20px;text-align:center}
-#turn i{display:block;width:76px;height:132px;border:8px solid var(--ink);border-width:14px 8px;background:#2fa9bd url(../icons/icon-192.png) center/60px 60px no-repeat;image-rendering:pixelated;outline:4px solid var(--shell);animation:turn 3s steps(6) infinite}
+#turn{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:10;place-content:center;justify-items:center;gap:22px;padding:16px;background:var(--teal);color:#fff;font-size:20px;text-align:center}
+#turn i{display:block;width:76px;height:132px;border:8px solid var(--ink);border-width:14px 8px;background:#2fa9bd url(../icons/icon-192.png) center/60px 60px no-repeat;image-rendering:crisp-edges;image-rendering:pixelated;outline:4px solid var(--shell);animation:turn 3s steps(6) infinite}
 @keyframes turn{0%,15%{transform:rotate(-90deg)}45%,100%{transform:none}}
 @media(orientation:landscape) and (max-height:500px) and (pointer:coarse){#turn{display:grid}}
 @media(prefers-reduced-motion:reduce){#turn i{animation:none}#load.off{transition:none}}

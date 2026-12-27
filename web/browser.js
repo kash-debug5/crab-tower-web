@@ -82,7 +82,7 @@ const web=(()=>{
   const rect=(a,b,w,h,c,o=1)=>{x.globalAlpha=o;x.fillStyle=c;x.fillRect(X+Math.round(a),Y+Math.round(b),Math.round(w),Math.round(h))};
   const crab=(a,b,step,up)=>{for(const[dx,dy,ink]of[[1,0,1],[-1,0,1],[0,1,1],[0,-1,1],[0,0,0]])[...CRAB,LEGS[step]].forEach((row,j)=>[...row].forEach((k,i)=>{if(k!=='.')rect(a+i+dx,b+j+dy-(up&&j<3&&(i<3||i>9)?1:0),1,1,ink?INK:SHELL[k])}))};
   function fit(){
-    const w=innerWidth,h=innerHeight;mid=Math.min(h/2,Math.max(h-236,130));X=Math.ceil(w/8);Y=Math.ceil(Math.max(mid,h-mid)/4);
+    const{w,h}=pane;mid=Math.min(h/2,Math.max(h-236,130));X=Math.ceil(w/8);Y=Math.ceil(Math.max(mid,h-mid)/4);
     cv.width=X*2;cv.height=Y*2;cv.style.cssText=`width:${X*8}px;height:${Y*8}px;left:${w/2-X*4}px;top:${mid-Y*4}px`;box.style.setProperty('--mid',mid+'px');box.classList.toggle('low',h-mid<262);
   }
   function backdrop(){

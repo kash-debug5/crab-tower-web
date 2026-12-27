@@ -59,12 +59,12 @@ const canaries=[1,160].map(n=>recipe(()=>{const c=canvas(n,n);c.getContext('2d')
 /* ---------- sprites ---------- */
 const PAL={K:'#2a1424',R:'#e8402f',D:'#a9202d',L:'#ff8a5c',W:'#ffffff',G:'#a9b9c9',O:'#f7a325',V:'#5c2b70',v:'#a566bd',w:'#fde6ee',g:'#c793b2',
   C:'#ff8b2b',c:'#ffb563',P:'#5fae3a',p:'#9bd75c',Y:'#ffe07a',y:'#e0a93c',B:'#8b5a3a',b:'#c08a55',S:'#c9ced8',s:'#7c8496',T:'#ffd0b0',I:'#7fd0e4',i:'#4f9fc0',q:'#d8f6fb',N:'#2f4f9a',M:'#ff8fc0',m:'#d9548f'};
-const make=(rows,outline,pal=PAL)=>recipe(()=>{
+const make=(rows,outline,pal=PAL)=>Object.assign(recipe(()=>{
   const o=outline?1:0,w=Math.max(...rows.map(r=>r.length)),c=canvas(w+2*o,rows.length+2*o),x=c.getContext('2d');
   const put=(dx,dy,col)=>rows.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.'){x.fillStyle=col||pal[ch];x.fillRect(i+dx,j+dy,1,1)}}));
   if(o){put(0,1,PAL.K);put(2,1,PAL.K);put(1,0,PAL.K);put(1,2,PAL.K)}
   put(o,o);return c;
-});
+}),{rows,rim:outline?1:0,pal});
 // the crab's own parts, painted in any shell colour by skin()
 const ART={
   body:['...LLLLLLLL...','..LRRRRRRRRR..','.LRLRRRRRRRRD.','LRRRRRRRRRRRRD','RRRRRRRRRRRRRD','.RRKRRRRRKRRD.','..DRKKKKKRDD..','....DDDDDD....'],

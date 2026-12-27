@@ -69,7 +69,7 @@ const meet=(()=>{
     pc.oniceconnectionstatechange=()=>{if(pc.iceConnectionState==='failed')broke(o)};
     o.sure.onopen=()=>{o.up=true;o.quiet=0;if(!job?.host)hang();party({k:'up',id:o.id})};         // a guest needs the server no longer, the host waits for more friends
     o.sure.onclose=()=>broke(o);o.sure.onmessage=o.fast.onmessage=e=>heard(o,e.data);
-    links.set(o.id,o);watch||=setInterval(check,2000);return o;
+    links.set(o.id,o);watch=watch||setInterval(check,2000);return o;
   }
   function heard(o,text){
     if(typeof text!=='string'||text.length>4000||++o.many>400)return broke(o);                  // no friend talks that much
