@@ -1,22 +1,14 @@
 # Crab Tower for the web
 
+## ▶ [Play it now: kash-debug5.github.io](https://kash-debug5.github.io/)
+
+Type that address into the browser of any phone, tablet or computer and the game starts. It is free, and there is nothing to
+download and no account to make.
+
 **For adults only.** A small red crab climbs a very tall tower while the soup below him rises. He swears, he tells filthy jokes,
-and he never stops talking. It runs in the browser of phones, tablets and computers.
+and he never stops talking.
 
 ![Crab Tower on a computer and on a phone](docs/screens.png)
-
-## Play it
-
-Download this folder and double-click `index.html`. That is all it takes on a computer.
-
-To play on your phone too, start a small web server in this folder:
-
-```bash
-python3 -m http.server 8440
-```
-
-Then open `http://localhost:8440` on the computer. On a phone in the same Wi-Fi, open `http://` followed by the address of the
-computer and `:8440`, for example `http://192.168.1.20:8440`.
 
 ## Browsers
 
@@ -32,8 +24,8 @@ everything is drawn smaller and stays in view. On a very large screen, buttons a
 Up to four crabs race to the lamp, everybody on their own device.
 
 1. One of you taps **Friends**, then **New game**, and gets a code of six digits. Every game has its own.
-2. The others tap **Friends**, then **Enter a code**. Once the game is online, the button beside the code sends a link that
-   leads straight into the game.
+2. The others tap **Friends**, then **Enter a code**. Or send them a link: the button beside the code
+   makes one that leads straight into the game.
 3. Whoever opened the game taps **Start**.
 
 Whoever loses the connection gets back in by themselves, and so does whoever reloads the page. A friend who stands still is a
@@ -66,10 +58,24 @@ upright. Game controllers work as well.
 - No ads, no tracking and no cookies. The game contacts other servers only to connect friends: the free server of
   [PeerJS](https://peerjs.com) and one of Cloudflare. The privacy page in the settings says what they see.
 
-## Put it online
+## Where the website comes from
 
-Any web host for plain files will do: upload the folder as it is. Over `https` the game can also be installed from the browser,
-and it then starts without internet. Read the rules of your host first, because not every host allows games for adults.
+GitHub Pages serves the `main` branch of this repository for free. Whatever is pushed there is online about a minute later.
+
+## Run your own copy
+
+Only for people who want to change the game: download this folder and double-click `index.html`. To open your copy on a phone too,
+start a small web server in the folder:
+
+```bash
+python3 -m http.server 8440
+```
+
+Then open `http://localhost:8440` on the computer. On a phone in the same Wi-Fi, open `http://` followed by the address of the
+computer and `:8440`, for example `http://192.168.1.20:8440`.
+
+Any other web host for plain files will do as well: upload the folder as it is. Over `https` the game can also be put on the home
+screen, and it then starts without internet. Read the rules of your host first, because not every host allows games for adults.
 
 The server of PeerJS is free and comes without a promise. If you would rather have your own, `npx peer --port 9000` starts one.
 Write its address at the top of `js/meet.js`.

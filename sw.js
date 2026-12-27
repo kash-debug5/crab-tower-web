@@ -1,5 +1,5 @@
 // Made by tools/build.mjs. Keeps the game in the browser, so that it starts at once and without internet.
-const CORE='crabtower-core-e7f5799613',VOICE='crabtower-voice-289ae77e2c',FILES=[
+const CORE='crabtower-core-21393a2ca5',VOICE='crabtower-voice-289ae77e2c',FILES=[
  "./",
  "font.css?v=d6c35bceeb",
  "style.css?v=e7e2632b5a",
