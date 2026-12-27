@@ -1,6 +1,6 @@
 # Crab Tower for the web
 
-## ▶ [Play it now: kash-debug5.github.io](https://kash-debug5.github.io/)
+## ▶ [Play it now: crab-tower-web.github.io](https://crab-tower-web.github.io/)
 
 Type that address into the browser of any phone, tablet or computer and the game starts. It is free, and there is nothing to
 download and no account to make.
