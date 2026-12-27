@@ -1,16 +1,6 @@
-/* ---------- what only the web version has ---------- */
-// This file comes last. The game's own files stay exactly as they are in the app; here a few of its functions get an addition:
-// a guide to the keys, full screen, installing the game, and a privacy policy that is true for a website.
-POLICY.ask='Questions or requests? Open an issue at github.com/kash-debug5/crab-tower-web.';
-POLICY.parts=[
-  ['In short','No ads, no tracking, no cookies and nothing to buy. You need no account to play, and we collect no data about you.'],
-  ['In this browser','Your scores, pearls, outfits, goals, achievements, settings and a recording of your best climb are kept in this browser, on this device only. The game\'s own files are kept here too, so that it can start without internet. All of it stays until you erase it or clear this site\'s data. Some browsers also clear it by themselves when you have not visited for a while.'],
-  ['The website','As on any website, the company that runs the web server sees the internet address of your device and which browser you use. It handles them under its own privacy policy. The game itself sends nothing about you, and it loads nothing from other companies.'],
-  ['Adult jokes','They start switched off, and turning them on takes a question for grown-ups. The game keeps nothing but the switch.'],
-  ['Children','We collect no data about children either.'],
-  ['Deleting your data','{erase} deletes everything the game has stored about you and your climbs in this browser. The game\'s own files go when you clear this site\'s data.'],
-  ['Good to know','The crab\'s voice is computer-made and copies no real person.']
-];
+/* ---------- what belongs to a website ---------- */
+// This file comes last and gives a few functions of the game an addition: a guide to the keys, full screen and installing
+// the game.
 (()=>{
   const after=(name,add)=>{const was=window[name];window[name]=(...a)=>{const r=was(...a);add();return r}};
   const filled=()=>document.fullscreenElement||document.webkitFullscreenElement,mayFill=document.fullscreenEnabled||document.webkitFullscreenEnabled;

@@ -1,22 +1,18 @@
 /* ---------- privacy ---------- */
-// The privacy policy is written here, once. The game shows it under Settings, Privacy, and Tools/make-pages.mjs turns it into
-// the web pages that the App Store asks for, so they always say the same. {erase} is worded differently on the web.
-// Who publishes the game and where players can write to. The web pages need both. Address and phone only go on the support
-// page, for places where the law asks for them.
-const OWNER={name:'',mail:'',address:'',phone:''};
-const POLICY={date:'27 December 2026',ask:'Questions or requests? Open the game\'s page in the App Store and tap App Support.',parts:[
-  ['In short','No ads, no tracking, no cookies and no in-app purchases. You need no account to play, and we collect no data about you.'],
-  ['On this device','Your scores, pearls, outfits, goals, achievements, settings and a recording of your best climb stay on this device, and in your own backup if you make one. Once you have answered whether your scores may go on the world leaderboards, that answer is kept here too, with your Game Center player ID. All of it is kept until you erase it or delete the game.'],
-  ['World leaderboards','Only if you say yes. Then your best scores, your scores from the daily tower and your achievements go to Apple\'s Game Center. Everyone who plays can see the scores there with your Game Center name and picture, and so can we. Who sees your achievements is up to your Game Center settings. Apple keeps all of it under its own privacy policy. You can stop at any time in Settings: whatever is new then stays on this device.'],
-  ['Races with friends','Devices close to each other talk directly, without a server. They send a crab name from a fixed list, an outfit, where the crab is and what he says. None of it is kept.'],
-  ['Adult jokes','They start switched off, and turning them on takes an age check. On newer devices Apple asks whether you want to share your age range. On others there is a question for grown-ups. The game only learns whether you are 18 or over, and keeps nothing but the switch.'],
-  ['Children','We collect no data about children either. While a child\'s Game Center account is signed in, adult jokes stay off, and a grown-up has to agree before a score goes on the world leaderboards.'],
-  ['Deleting your data','{erase} deletes everything the game has stored on this device. To have your scores taken off the world leaderboards, write to us with your Game Center name. We use your message only to answer you.'],
-  ['Good to know','The crab\'s voice is computer-made and copies no real person. Apple\'s standard licence for apps applies to this game.']
+// The privacy policy, shown under Settings, Privacy. It has to stay true, so change it whenever the game starts to keep or send
+// something new.
+const POLICY={date:'28 December 2026',ask:'Questions or requests? Open an issue at github.com/kash-debug5/crab-tower-web.',parts:[
+  ['In short','No ads, no tracking, no cookies and nothing to buy. You need no account to play, and we collect no data about you.'],
+  ['Adults only','The crab swears and tells filthy jokes, so this game is for people of 18 and over. It asks for your age before it starts. Your answer goes nowhere. This browser only remembers that you passed, until you close the tab, or for good if you switch the question off.'],
+  ['In this browser','Your scores, pearls, outfits, goals, achievements, settings and a recording of your best climb are kept in this browser, on this device only. The game\'s own files are kept here too, so that it can start without internet. All of it stays until you erase it or clear this site\'s data. Some browsers also clear it by themselves when you have not visited for a while.'],
+  ['Games with friends','Two devices that have never met need somebody to introduce them. So when you open a game or enter a code, your browser contacts the free server of the PeerJS project and a server of Cloudflare. Both see the internet address of your device, and they handle it under their own privacy policies.\nAfter that the devices talk directly to each other, and encrypted. They have to know each other\'s internet address for that, so only play with people you trust. What they send is a made-up name, the outfit and the position of your crab, and which of his lines he says. You cannot write to each other, and nothing of it is kept.'],
+  ['The website','As on any website, the company that runs the web server sees the internet address of your device and which browser you use. It handles them under its own privacy policy. As long as you play alone, the game sends nothing about you, and it contacts no other company.'],
+  ['Children','This game is not for children, and we collect no data about them either.'],
+  ['Deleting your data','{erase} deletes everything the game has stored about you and your climbs in this browser. The game\'s own files go when you clear this site\'s data.'],
+  ['Good to know','The crab\'s voice is computer-made and copies no real person.']
 ]};
-const contact=()=>OWNER.name&&OWNER.mail?`Crab Tower is made by ${OWNER.name}.\nQuestions and requests: ${OWNER.mail}`:POLICY.ask;
 function papers(){
-  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e},parts=[...POLICY.parts,['Contact',contact()]];
+  const add=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e},parts=[...POLICY.parts,['Contact',POLICY.ask]];
   $('policy').replaceChildren(...parts.flatMap(([h,t])=>[add('h3',h),add('p',t.replace('{erase}','The button below'))]),add('p','Last changed '+POLICY.date+'.'));
   doubt(false);
 }
@@ -25,7 +21,7 @@ function doubt(on){$('policy').hidden=$('erase').hidden=on;$('sure').hidden=!on;
 function erase(){
   sfx.no();hush();
   if(bridge().erase)native('erase','all');                    // the app forgets everything and loads the game afresh
-  else{try{for(const k of[KEY,GHOST])localStorage.removeItem(k)}catch(e){}location.reload()}
+  else{try{for(const k of[KEY,GHOST])localStorage.removeItem(k);for(const k of Object.keys(sessionStorage))if(k.startsWith('crabtower.'))sessionStorage.removeItem(k)}catch(e){}location.reload()}
   acting=true;                                                                       // nothing may be saved any more
 }
 $('erase').onclick=()=>{sfx.tap();doubt(true);$('keep').focus()};                   // so pressing Return twice erases nothing

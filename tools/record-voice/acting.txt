@@ -1,0 +1,402 @@
+# How he acts a joke, one to a row: a mood for the setup, then | and a sound or another mood for the punchline.
+# Moods:  [happy] [sarcastic] [whispering] [dramatic] [surprised] [angry] [fear] [crying] [narration]
+# Sounds: [chuckle] [laugh] [gasp] [sigh] [groan] [sniff] [shush] [clear throat] [cough]
+# The words must be the same as in jokes.js. A line without a row here is acted in the mood of its moment (see record.py).
+[sarcastic] I'm into bondage. | [sigh] Some bloke ties my claws up with rubber bands, and I'm in a supermarket by Thursday.
+[happy] I've got an OnlyClaws. Four quid a month. | [chuckle] It's just me, cracking walnuts in the bath.
+[whispering] She whispered, talk dirty to me. | [happy] I said, kitchen. Bathroom. Skirting boards. | [laugh] She finished before I got to the oven.
+[sarcastic] We tried role play. I was the plumber. | [chuckle] She waited in for four days, and I never turned up. Very realistic.
+[dramatic] My first time lasted forty seconds. | [sigh] And that includes the apology.
+[happy] I went to a nudist beach. | [gasp] Three people asked for lemon.
+[sarcastic] I had phone sex once. | [groan] I've got claws. That's a six hundred quid screen.
+[whispering] My wife found my browser history. | [sigh] She was relieved that some of it was just porn.
+[happy] She said, do that thing with your tongue. | [chuckle] So I stopped talking. Best night of her life.
+[sarcastic] I went speed dating. Nine women, three minutes each. | [laugh] That's a personal best.
+[dramatic] My sex life's like this tower. | [groan] Loads of effort, nobody at the top, and it ends in soup.
+[sarcastic] My love life's like a gull. | [angry] It shits on me, steals my chips, and comes back every bloody summer.
+[surprised] I took a blue pill by mistake. | [groan] Four hours! The vicar hung his hat on me.
+[sarcastic] She says she faked it for nine years. | [chuckle] Fair play. I faked listening.
+[happy] I'm hung like a prawn cocktail. | [sigh] Small, pink, and nobody orders it any more.
+[sarcastic] My ex has got a new bloke. He's younger, he's richer, | [groan] and he's got a neck.
+[dramatic] Threesome? | [sarcastic] I can't get two people to agree on a pizza.
+[sarcastic] If we ever made a sex tape, | [laugh] you could watch it while the kettle boils. Twice.
+[happy] My wife's on top of everything. The bills, the shopping, | [sigh] the gardener.
+[surprised] My wife said we needed more spice in the bedroom. | [groan] There's paprika in places paprika should never be.
+[sarcastic] The condom broke. I've got claws. They always bloody break. | [sigh] I've got nine hundred kids, and I can't name one.
+[sarcastic] I put good with my hands on my dating profile. | [chuckle] Claws, mate. Three people have sued.
+[dramatic] I've been married four times. I'm not unlucky. | [groan] I'm the common bloody denominator.
+[sarcastic] I went to couples therapy on my own. | [happy] We agreed that she was wrong.
+[dramatic] I'm on a sex strike. It's been nine months. | [crying] Nobody's noticed.
+[whispering] My watch asked if I'd started a workout. | [chuckle] It was midnight, I was on my own, and I pressed yes.
+[sarcastic] My neighbours are so loud in bed, I've started giving them marks. | [laugh] Through the letterbox.
+[happy] I joined Plenty of Fish. | [gasp] Nobody told me it was a menu.
+[happy] Sex at my age is like this climb. | [groan] Two minutes in, and I'm looking for somewhere to sit down.
+[happy] I've got the body of a god. | [sigh] One of the weird ones, with the tentacles.
+[whispering] I trusted a fart on this ledge earlier. | [chuckle] Mind your step.
+[surprised] I did a shit so big last week, I felt my shell go loose. | [happy] I named him Gerald.
+[dramatic] Ten legs, one arse, | [groan] and not a single sheet of paper in this tower.
+[sarcastic] Never light a match after a curry. | [sigh] I used to have eyebrows.
+[happy] That curry's climbing faster than we are. | [gasp] In the other direction.
+[surprised] I woke up in a skip with one shoe and a marriage certificate. | [groan] I don't wear shoes.
+[happy] I went out for one pint. That was in 2016. | [sigh] I've got a tattoo of a bloke called Keith.
+[sarcastic] I don't get hangovers. | [groan] I get performance reviews.
+[happy] I drink to forget, and it's working. | [surprised] Who are you, and why are your hands on me?
+[sarcastic] Tequila makes me honest, topless, | [laugh] and banned from the garden centre.
+[sarcastic] My liver's got a solicitor.
+[dramatic] My nan left me her recipe book. | [gasp] I'm in chapter four.
+[sarcastic] My will's very simple. | [laugh] Whoever cries the loudest gets the debt.
+[dramatic] My grandad died doing what he loved. | [sigh] Ignoring the lifeguard.
+[sarcastic] I'm not afraid of dying. | [whispering] I'm afraid of who turns up to check.
+[happy] Heaven's got a dress code. | [chuckle] Hell's got a bar, and everybody I know.
+[angry] Every time somebody says live, laugh, love, | [dramatic] a lobster dies.
+[sarcastic] They say dress for the job you want. | [groan] So now I'm naked in a meeting about my behaviour.
+[sarcastic] My landlord put the rent up because of the sea view. | [angry] It's a damp patch!
+[sarcastic] Every podcast is two blokes and one divorce.
+[happy] My mate does cold showers, cold plunges and ice baths. | [sigh] His wife's left him. Now it's cold everything.
+[sarcastic] Influencers cry on camera. | [crying] I cry in the freezer aisle, like a professional.
+[happy] They've made a smart toilet. It talks to you. | [sigh] Mine's asked for a transfer.
+[happy] I asked a robot to write my dating profile. | [groan] It told me to stay single. For everyone's safety.
+[sarcastic] I've got abandonment issues. Volumes one to six. | [sigh] Nobody's picked them up.
+[happy] We've got a swear jar at home. | [chuckle] It's paying for the divorce.
+[sarcastic] They say I swear too much. | [angry] Who the fuck are they?
+[dramatic] My mum washed my mouth out with soap. | [happy] Fucking delicious.
+[sarcastic] I gave up swearing for a month. | [angry] It was shit.
+[happy] My first word was bollocks. | [laugh] My mum cried, and my dad bought a round.
+[sarcastic] My parrot moved out. | [chuckle] He said the language was getting to him.
+[angry] Keep calm and carry on? | [dramatic] Fuck that. Panic and climb.
+[sarcastic] I'm the black sheep of the family. | [groan] And we're crabs. That's how bad it got.
+[sarcastic] I told the priest everything. | [sigh] He needed a sit-down, two whiskies and a new career.
+[dramatic] I like my dates like I like my ledges. | [angry] Within reach, and not moving away from me!
+[happy] Fun fact. Crabs pee out of their faces. | [whispering] So, who wants a kiss?
+[happy] Fun fact. Lobsters wee in each other's faces to flirt. | [sarcastic] And you thought dating apps were grim.
+[happy] Fun fact. Penguins pay for sex with pebbles. | [crying] I've got a whole beach, and still nothing!
+[happy] Fun fact. An octopus has got three hearts. | [crying] My ex broke all of them.
+[sarcastic] Fun fact. A male anglerfish bites his wife, melts into her, and ends up as a pair of balls. | [chuckle] I've got mates like that.
+[sarcastic] Fun fact. Zoos show pandas porn to get them in the mood. | [surprised] Somebody had to film that!
+[happy] Fun fact. A wombat does square poos. | [gasp] With corners! Think about that next time you complain.
+[sarcastic] Fun fact. Sloths climb down once a week, just to have a shit. | [angry] And they still get down faster than you!
+[sarcastic] Fun fact. Loads of koalas have got chlamydia. | [chuckle] That's not a cuddle. That's a gamble.
+[whispering] Fun fact. Ducks have got a corkscrew one. | [fear] Don't look it up. I haven't slept since.
+[happy] Fun fact. Male seahorses get pregnant. One night out, two thousand kids. | [sigh] That's why I stay in.
+[happy] Fun fact. Hippos spin their tails when they shit, so it goes everywhere. | [groan] I've lived with blokes like that.
+[sarcastic] Fun fact. Honey is bee sick. | [laugh] And you put it in your tea, you animal.
+[sarcastic] He emptied his sack, ate my mince pie, and left before I woke up. | [angry] Father Christmas, you animal!
+[whispering] I went in dry, and I've regretted it ever since. | [sigh] Never start a wedding speech sober.
+[surprised] Nobody warned me it'd squirt that far! | [groan] Grapefruit. I'm blind in one stalk.
+[happy] You'd be amazed what you can fit up there if you just relax. | [chuckle] My loft's got a canoe in it.
+[sarcastic] Two blondes and a ginger went down beautifully last night. | [sigh] I can't drink like that any more.
+[angry] She said, deeper! | [sarcastic] I said, any deeper and we'll hit the gas main. We're putting in a pond.
+[dramatic] My mate swallowed the whole thing in one go, and the crowd went wild. | [crying] Oysters. I knew one of them.
+[sarcastic] It bends to the left, and the whole street's seen it. | [sigh] I need to get that aerial fixed.
+[crying] She blew me off in front of the whole pub! | [sigh] I'd only asked for a dance.
+[surprised] I pulled out just in time, and she still screamed at me! | [groan] Driving test. Failed it again.
+[happy] I love a woman who can handle twelve inches and still ask for pudding. | [chuckle] Pizza night's sacred.
+[surprised] The neighbours caught me with my pants down! | [sigh] And my socks. And my shirts. That washing line's useless.
+[whispering] There's nothing like a hot, sweaty pair of buns first thing in the morning. | [happy] I live above a bakery.
+[sarcastic] She wanted it rough, hard, and on the kitchen table. | [chuckle] I've never met anyone so serious about sourdough.
+[surprised] My wife screamed yes, yes, yes for ten whole minutes! | [sigh] She was on the phone to the bank. They'd found her card.
+[happy] I'm bringing sexy back. | [chuckle] I've still got the receipt.
+[sarcastic] He's had his fingers in half the mouths in this town. | [happy] I trust that dentist with my life.
+[angry] She told me to stick it where the sun doesn't shine! | [happy] So the fern's in the hallway now.
+[crying] It was my first time, and I cried. She held my claw and said it's only a little prick. | [chuckle] Flu jab.
+[happy] I'm huge in Japan. | [sigh] On a plate, mostly.
+[whispering] She asked for my number. | [happy] I said, eleven. With chips.
+[sarcastic] My wife's having it off next week. | [sigh] The plaster cast. She broke her arm.
+[angry] Three grown men, one tiny hole, and a lot of shouting! | [sarcastic] I'll never understand golf.
+[sarcastic] I prefer it from behind. | [happy] You get a much better run-up. Penalties, mate.
+[dramatic] I came. I saw. | [sigh] I came back for my umbrella.
+[happy] She's got the finest pair of jugs in the village, and she lets you fill them yourself! | [chuckle] I love that milk shop.
+[surprised] I showed her my biggest one, and she laughed and pulled out hers! | [groan] Never play conkers with somebody's nan.
+[sarcastic] It's wet, it's wrinkled, and I've been sitting on it since Tuesday. | [sigh] I've got to get out of this bath.
+[fear] He said, brace yourself, it's a big one. | [crying] And it was! It was the gas bill.
+[whispering] She slid it out of its sleeve, laid it down gently, and put the needle in. | [happy] I love a woman with a record player.
+[sarcastic] I've had it in every room of this house, and it still won't stay up. | [angry] I hate wallpaper!
+[happy] He's got a knob like a doorbell! | [chuckle] It's a very old door.
+[sarcastic] I told her size isn't everything. | [groan] She said, it is with parachutes, mate. Jump.
+[clear throat] Confession: I went to an orgy by mistake. I saw all the shoes and thought it was a dinner party. | [chuckle] The quiche was a hit, though.
+[whispering] Confession: I've googled myself naked. | [gasp] There was a recipe.
+[whispering] Confession: I sexted the work group chat. | [groan] My boss gave it a thumbs up, and some notes.
+[sarcastic] Confession: I told a stripper about my day. | [sigh] She gave me a refund.
+[happy] Confession: I farted in a lift and blamed a nun. | [laugh] She took it! Absolute legend.
+[whispering] Confession: I sent I miss your body to the plumber. | [chuckle] He sent a quote.
+[sarcastic] Confession: I've never read the terms and conditions. | [fear] I may be married to a printer.
+[sarcastic] Confession: I said I'd been for a run. I'd been for a kebab. | [happy] I did run, though. They were closing.
+[whispering] Confession: I put googly eyes on the urn. | [happy] Grandad's never looked better.
+[sarcastic] Confession: I went to the gym once, used the toilet, | [laugh] and left a five star review.
+[dramatic] Confession: I practise my Oscar speech on the toilet. | [chuckle] My wife's never been thanked. The curry has.
+[sarcastic] Confession: I faked my own death to get out of a baby shower. | [sigh] Twice. Same baby shower.
+[whispering] Confession: I told her I'd never loved anyone more. | [chuckle] I was looking at the burrito.
+[sarcastic] Confession: I pulled a muscle in bed. | [sigh] I was reaching for the crisps.
+[whispering] Confession: I've got a secret tattoo. It's the wifi password. | [groan] It's a nightmare when guests come round.
+[happy] Confession: I've had sex in a lighthouse. | [groan] Every eight seconds it came round for a look.
+[sarcastic] Confession: I told the doctor two drinks a week. He asked how big. | [happy] I said, have you got a bath?
+[crying] Confession: I cried during sex. So did she. | [sigh] So did the bloke next door.
+[dramatic] Confession: I proposed in a seafood restaurant. | [crying] I've never seen so many relatives.
+[whispering] Confession: our safe word's Linda. | [groan] That's not my wife. It's a whole thing now.
+[happy] Confession: I signed my ex up for every charity in the country. | [chuckle] She's a very generous woman now.
+[whispering] Confession: I held in a fart for a whole first date. | [groan] It came out at the hug. In B flat.
+[sarcastic] Confession: I went to a sex shop for batteries. For the remote! | [sigh] Nobody believed me.
+[sarcastic] Confession: I told my wife I'd hit a deer. | [chuckle] It was a bakery. I'd do it again.
+[whispering] Confession: I've never seen my own arse. | [sigh] I've had to go by reviews.
+[sarcastic] Confession: I wear nothing under this shell. | [chuckle] Or on top of it. You've been staring at it for ages.
+[whispering] Confession: I bought a waterproof toy for the bath. | [crying] It was a duck. It was always just a duck.
+[sarcastic] Confession: I put people person on my CV. | [groan] I'm barely a crab person.
+[crying] Confession: I got thrown out of a buffet for emotional reasons. | [sigh] I was hugging the lobsters.
+[surprised] Confession: the waiter said, enjoy your meal, and I said, you too! | [groan] Then I panicked and kissed him.
+[sarcastic] Confession: I've bought a canoe drunk. Twice. | [angry] I live in the bloody sea!
+[happy] Confession: I named our wifi We Can Hear You, Keith. | [sigh] The moaning's stopped. I miss it.
+[whispering] Confession: I sat on the washing machine until the spin cycle finished. | [chuckle] We've been together ever since.
+[sarcastic] Confession: I peed in a pool, | [gasp] and it turned out to be a birthing pool.
+[sarcastic] Confession: I liked my ex's photo from 2014. At three in the morning. | [groan] On my boss's account.
+[whispering] Confession: I've got a burner phone. | [sigh] It's for ordering a second dinner.
+[happy] Confession: I clapped at a funeral. | [chuckle] What? It was a good one.
+[sarcastic] Confession: I told everyone I'd got food poisoning. | [whispering] I was in bed with a trifle.
+[whispering] Confession: I've been using my wife's posh face cream on my arse for years. | [chuckle] She looks tired. I look fantastic.
+[sarcastic] Confession: I licked everything in the buffet, so nobody else could have it. | [happy] That's called strategy, Dave.
+[dramatic] Confession: I once told a woman I was a doctor. | [groan] She was in labour.
+[sarcastic] Confession: I've still got my ex's Netflix. | [chuckle] I watch everything one episode ahead, and leave her spoilers.
+[whispering] Confession: I hid from the landlord in a wardrobe. | [gasp] So had he. We don't talk about it.
+[crying] Confession: I got dumped by text. | [angry] From the same bloody sofa!
+[whispering] If you keep gripping me like that, | [chuckle] I'm going to need a cigarette.
+[sarcastic] You've got two hands and one brain cell. | [groan] I've done the maths. It's not enough.
+[happy] Do you want to get out of here? There's a bar on the fourth floor. | [angry] I'm serious. Climb!
+[sarcastic] I'm not saying you're shit. | [chuckle] I'm saying the soup sent you a thank you card.
+[happy] Right, truth or dare. Dare? | [sarcastic] I dare you not to be crap.
+[whispering] I can hear you breathing. | [sarcastic] It's either love or stairs.
+[sarcastic] You smell like crisps and poor decisions. | [whispering] I'm into it.
+[sarcastic] Stop checking your messages. | [sigh] She's not going to reply, mate.
+[whispering] What are you wearing? | [groan] Never mind. I've seen it. Oh dear.
+[happy] Somewhere out there, somebody's having amazing sex. | [sigh] And you're here with me. Thank you.
+[sarcastic] I was told there'd be nudity in this tower. | [groan] Turns out it's me.
+[happy] I've got a good feeling about this. | [groan] Oh no. That's wind.
+[angry] You're the only thing between me and a bread roll! | [whispering] Focus, you lovely idiot.
+[sarcastic] Are we going up, | [chuckle] or are you just feeling me up?
+[whispering] We should talk about us. | [sarcastic] You only ever touch me when you're bored.
+[crying] Every time you miss a jump, I have to think about my ex. | [fear] Please. I'm begging you.
+[sarcastic] When was the last time you blinked? | [chuckle] Or washed?
+[happy] You know what? I've had worse. | [sigh] I've been married.
+[sarcastic] I'd give you a medal, | [groan] but you'd drop it.
+[whispering] Get me to the lamp, | [chuckle] and I'll never mention your browser history again.
+[whispering] Slowly. Gently. | [angry] Oh, for fuck's sake!
+[whispering] My wife thinks I'm at work. | [surprised] Wait. This is my work? Oh, shit.
+[sarcastic] I've been up all night. | [sigh] Not with anyone. Just up.
+[sarcastic] Is it hot in here, or are we about to be soup? | [groan] It's soup. It's always bloody soup.
+[sarcastic] Is somebody watching you play? | [chuckle] Tell them I'm sorry.
+[happy] My last player got to the top in four minutes. | [crying] I miss him.
+[sarcastic] My horoscope said, avoid idiots. | [groan] And then you turned up.
+[whispering] I've seen you naked, you know. You take me into the bathroom. | [chuckle] Nice tiles.
+[sarcastic] I've made some awful decisions, | [angry] and one of them is steering me right now!
+[happy] If we get to the top, I'll show you my tattoo. | [fear] If we don't, the chef will.
+[sarcastic] There's a fine line between brave and stupid. | [laugh] You've peed on it.
+[dramatic] I've got a bad feeling in my arse, | [gasp] and my arse is never wrong!
+[sarcastic] You drive me wild. | [groan] Mostly into walls.
+[sarcastic] I'd swipe right on you. | [chuckle] I've got no thumbs. I'd swipe everything.
+[happy] This is the most action I've had since the car wash.
+[sarcastic] I told my mum about you. | [sigh] She lit a candle.
+[angry] Left! No, my left! | [groan] You know what? Surprise me.
+[sarcastic] You're giving me the ick. | [chuckle] And I eat off the sea floor.
+[whispering] Don't look now, but the soup's checking out my arse. | [happy] I mean, who wouldn't?
+[happy] Relax. I've done this loads of times. | [sigh] I've died loads of times.
+[sarcastic] The chef likes them firm, round and one in each hand. | [chuckle] Onions. He's talking about onions.
+[happy] I love it when she puts on the apron and gets out the big whisk. | [laugh] Lovely scrambled eggs.
+[surprised] Do you know how much stuffing goes into a turkey? | [gasp] I had to look away. So did the turkey.
+[sarcastic] The recipe said, beat it until it's stiff. | [happy] Egg whites. Put your hands where I can see them.
+[whispering] Grease it well, push it in slowly and leave it for forty minutes. | [chuckle] I make a cracking loaf.
+[happy] I've never seen a pair of coconuts that size! | [laugh] She won them at the fair. We're still drinking the milk.
+[sarcastic] It was small, pink and shrivelled, and the waiter still called it a king prawn.
+[surprised] She opened her coat and out fell two lovely dumplings! | [laugh] She'd been stealing from the buffet again.
+[sarcastic] They say I'm best with my legs apart and a bit of lemon. | [sigh] It was a waiter, sadly.
+[happy] Pull it, twist it, slap it on the table. | [happy] I'd have made a brilliant pizza chef.
+[sarcastic] The chef keeps poking me to see if I'm ready. | [sigh] Not once has he asked what I'm ready for.
+[whispering] I was up to my elbows in it when her mother walked in. | [groan] Never stuff a chicken at your in-laws.
+[sarcastic] She said mine was the best she'd ever had in her mouth. | [chuckle] I do a very good chutney.
+[happy] Give it a rub, leave it somewhere warm and it doubles in size. | [laugh] Bread dough. Open a window.
+[happy] She took it in both hands, gave it three good twists and said, tell me when. | [laugh] Pepper. On pasta.
+[surprised] It's so long, it's so hard, and it just keeps going up! | [groan] I hate this tower.
+[happy] We went all the way on our first date! | [laugh] Twelve floors. The lift was broken.
+[sarcastic] He showed me his rod and asked if I'd like to hold it. | [sigh] I'm a crab, mate. I know how that ends.
+[surprised] She blows every twenty minutes, and people pay to watch! | [chuckle] I love a whale.
+[groan] Dig a hole, get it in deep and wiggle it about. | [groan] I've never once got a beach umbrella to stay up.
+[sarcastic] I've had more seamen on my deck than I can count. | [happy] It's a very friendly harbour.
+[sigh] I've gone down on three ferries this year. | [sigh] I've got to stop booking the cheap ones.
+[angry] He pulled out too early, and four people got wet. | [groan] Worst ferry captain I've ever had.
+[sarcastic] My mate's a sea cucumber. The jokes write themselves, so we've stopped inviting him.
+[happy] She's wet, she's wild and she can take forty men at once. | [chuckle] I do miss that lifeboat.
+[gasp] Something grabbed me in the dark. Eight hands, no name, gone by morning. | [sigh] Octopuses never call.
+[dramatic] The captain told every man on board to pull together. | [chuckle] Very tired ship. Very strong ship.
+[sarcastic] It's not the size of the tool. It's whether you've read the manual. | [happy] And you never have.
+[whispering] Wiggle it, don't force it, and stop if you smell burning. | [happy] That's every plug in my house.
+[angry] Every time I squeeze it, it squirts me in the eye! | [groan] I hate those little sauce packets.
+[happy] She's got the best bush on the street. People slow down to look. | [happy] Roses. It's won prizes.
+[sarcastic] I was told to trim it before visitors come. | [chuckle] The hedge, mate. The hedge.
+[surprised] He got his hose out in front of the whole street! | [gasp] It's been a very dry summer.
+[groan] I gave it a firm squeeze and couldn't sit down for a week. | [groan] Never hug a cactus.
+[whispering] Lie back, open wide and wait for something with wings. | [sigh] Being a flower sounds exhausting.
+[angry] It won't go in. Flip it over. It won't go in. Flip it back. | [groan] In! I hate charging cables.
+[crying] It was huge, it took all night, and it gave up one minute before the end. | [sigh] I hate downloads.
+[sarcastic] She said mine was short, weak and far too easy to guess. | [chuckle] So I've changed my password.
+[sarcastic] They told me to stop playing with Linda's assets. | [laugh] She's in accounts. It was a spreadsheet.
+[sigh] It went on for hours, and nobody came. | [sigh] Worst party I've ever thrown.
+[sarcastic] It's all about the lips and how hard you blow. | [happy] I've had one trumpet lesson, and I'm unbearable.
+[sarcastic] I know three positions, and I do them in the same order every time. | [chuckle] Guitar chords. I play one song.
+[gasp] My G string snapped in front of two hundred people! | [groan] The violin solo was ruined.
+[dramatic] She held it between her knees and made it moan. | [sigh] I cried. I love the cello.
+[happy] Bang it as hard as you can until the neighbours complain. | [chuckle] I'd like to thank my drum teacher.
+[sarcastic] Nobody wants to hear you doing that on your own at midnight. | [chuckle] Put the bagpipes down, Dave.
+[happy] Eighteen holes in one day! My legs were like jelly. | [chuckle] I love golf.
+[surprised] Harder! Faster! Keep rubbing! | [gasp] I could watch curling all day.
+[sarcastic] It's three minutes of sweating and grunting, and then somebody gets a belt. | [happy] I love boxing.
+[crying] I went in head first, no protection. | [groan] Always check there's water in the pool.
+[happy] Nobody's ever gone down as fast as me! | [laugh] I've got a medal for it. Skiing.
+[sarcastic] I finally pulled at the gym. | [sigh] It was a door. It said push.
+[sarcastic] My yoga teacher says I'm very flexible, but I've got to stop making that noise.
+[surprised] Fifteen sweaty men, all on top of each other, in the mud! | [gasp] And they call me weird. Rugby, mate.
+[happy] I finished in two minutes, and everybody clapped! | [laugh] I'm very good at crosswords.
+[sarcastic] He told me to use the back passage. So I did. | [chuckle] The front door's being painted. Lovely clinic.
+[angry] Open wide, said the dentist. Wider. Wider! | [groan] Mate, I'm a crab. This is it.
+[whispering] The nurse had cold hands, and she said she'd seen worse. | [sigh] That's my best review this year.
+[sarcastic] Strip to the waist, the doctor said. I said, I haven't got a waist. He said, then we're done.
+[surprised] The optician kept asking, is it better like this, or like this? | [chuckle] Buy me a drink first, love.
+[happy] I've got a pair of great tits in the garden. | [chuckle] They're nesting. I love birdwatching.
+[whispering] I stroked it until it purred, and then it scratched me. | [groan] That cat hates crabs.
+[whispering] He's been mounting them in the spare room for years. | [happy] Butterflies. He's got hundreds.
+[sarcastic] I spent the night with a snail. Slow, clingy, no conversation. | [chuckle] Lovely skin, though.
+[sigh] I took everything off, and she didn't even look up. | [sigh] Airport security is so cold.
+[dramatic] I undid the zip, and the whole thing burst out. | [sigh] I always pack too much.
+[sarcastic] Try it for thirty days, and bring it back if you're not satisfied. | [sigh] That's how I lost my ex.
+[sarcastic] It took me twenty minutes to get it up, and then it rained. | [groan] I hate camping.
+[groan] I shared a sleeping bag once. I've got claws. | [sigh] We all learned something.
+[angry] I backed it in, she screamed, and somebody called the insurance. | [groan] I can't park.
+[crying] I came too early and stood there on my own, feeling silly. | [sigh] Never trust a bus timetable.
+[sarcastic] I've done it on a plane, on a train and once at the opera. | [chuckle] I can sleep anywhere.
+[sarcastic] I've joined the mile high club. | [sigh] It's just me and a gull, and neither of us is enjoying it.
+[angry] She blew it up, twisted it and tied a knot in it. | [groan] I winced. Balloon animals are brutal.
+[whispering] Close your eyes, and I'll put something in your hand. | [chuckle] It's my uncle. Say hello.
+[crying] It was long, it was hard, and I didn't get a single one right. | [sigh] Worst quiz night of my life.
+[sarcastic] We tried every mattress in the shop, and now we're banned. | [sigh] I've got claws. It got expensive.
+[sarcastic] She wants me to pull out. | [chuckle] The sofa bed. Her mother's staying.
+[fear] She's got boots, a whip and a very strict voice! | [gasp] I'm scared of that lion tamer.
+[surprised] Hot wax, everywhere! | [groan] That's what you get for buying cheap candles.
+[sarcastic] She wanted to try something new in bed, so now we eat crackers. | [sigh] I'm still finding crumbs.
+[sigh] Every night she rolls over, and I get nothing. | [sigh] That duvet was made for one.
+[happy] I've had sex on the beach twice today! | [laugh] Little umbrella, slice of orange. Lovely.
+[sarcastic] I like a stiff one as soon as I get home. | [chuckle] Two ice cubes, no umbrella.
+[whispering] She's French, she's full-bodied, and she's best lying down in the dark. | [happy] I know my wine.
+[surprised] It went pop, and it sprayed all over the ceiling! | [chuckle] You're never opening the champagne again.
+[sarcastic] Give it a good hard shake, and it'll come out in the end. | [laugh] Ketchup. It's always ketchup.
+[happy] Lovely head, smooth all the way down, gone in five seconds. | [chuckle] I love a cold beer.
+[crying] It's hot, it's cheesy, and I always end up with a burnt tongue. | [sigh] Pizza doesn't love me back.
+[sarcastic] The barman asked if I wanted something with a big head. | [chuckle] I said, I've already got a brother.
+[surprised] She got her whole mouth round it, and that was only half! | [gasp] Nobody needs a burger that tall.
+[dramatic] He slid down the pole, helmet on, hose in his hand. | [chuckle] And it was only a cat up a tree.
+[sarcastic] The policewoman told me to spread them. | [happy] All ten. We were there until lunch.
+[sarcastic] She tried to put handcuffs on me. | [chuckle] I've got claws, love. We settled on a chat.
+[happy] I got naked in front of the whole beach last week. | [laugh] It's called moulting. Look it up. Alone.
+[angry] I only ever do it sideways! | [chuckle] Walking! I'm talking about walking!
+[whispering] Once a year I go completely soft and hide until it's over. | [happy] I'm moulting, mate. What's your excuse?
+[sarcastic] Big one for cracking, little one for tickling. | [chuckle] Claws. We've been over this.
+[whispering] Barnacles have got the longest one in the sea for their size. | [laugh] It's true. Don't look it up at work.
+[surprised] Somebody pinched my bottom on the promenade! | [sigh] It was me. I bump into myself sometimes.
+[sarcastic] I've got two big hairy ones, and I wave them at strangers. | [happy] Claws, officer.
+[happy] She asked if my legs go all the way up. | [chuckle] Love, that's all there is.
+[sarcastic] I've slept with half the beach. | [laugh] There's only one rock, and we all share it.
+[dramatic] She ran a finger down my back, and then she turned me over. | [sigh] She was looking for the price.
+[sigh] He said I looked delicious, and he took me home. | [sigh] I'm still not sure it was a date.
+[groan] I'm hot, I'm wet, and there's a carrot where there shouldn't be one. | [groan] I hate this soup.
+[gasp] Something long and slippery just brushed my leg! | [sigh] Noodles. Oh, thank God.
+[happy] She tasted it, closed her eyes and moaned. | [chuckle] I'd put far too much chilli in it.
+[angry] He dips his finger in, and then he licks it! | [groan] Get a spoon, chef. You're disgusting.
+[whispering] It's always better on the second night, when everything's loosened up. | [chuckle] Stew, mate.
+[sarcastic] You've been holding me for ages, and you still haven't asked about my feelings.
+[angry] Don't stop now! I'm nearly there! | [chuckle] The top of the tower, mate. Eyes up.
+[groan] Nobody's ever made me go up and down like you do. | [sigh] That's not a compliment. I feel sick.
+[sarcastic] Wash your hands before you touch me. | [chuckle] I know where that thumb's been.
+[sarcastic] My wife and I have an open relationship. | [laugh] I open the jars. She opens the wine.
+[happy] She wanted something hard to get her teeth into. | [chuckle] So I bought her toffee. She's lost a filling.
+[sarcastic] I've got a friend with benefits. | [happy] He works in insurance.
+[surprised] I saw your mum on her hands and knees this morning! | [chuckle] She'd dropped her keys. Lovely woman.
+[sarcastic] My mate says he's hung like a horse. | [laugh] I've seen it. It's over the fireplace, and it's crooked.
+[whispering] Leather, chains and plenty of oil. | [chuckle] I restore old motorbikes. What do you do?
+[sarcastic] He's got a six inch one, and he talks about it like it's twelve. | [happy] It's a sandwich, Dave.
+[happy] We only do it on birthdays, with the lights off and everyone watching. | [chuckle] Blowing out candles.
+[whispering] Quick, before anyone sees, she said. Put it in my mouth. | [laugh] It was the last chip. That's love.
+[sarcastic] It's four hours long, everyone's in tights and nobody finishes happy. | [chuckle] I love the ballet.
+[crying] My wife found the magazines under the bed. | [sigh] I told her I only look at the boats.
+[sarcastic] Two adults, one small bathroom, and a lot of swearing. | [groan] Never put up tiles with your wife.
+[sarcastic] My wife's a screamer. | [sigh] Spiders, mostly. Once it was a courgette.
+[happy] Some nights we don't even make it to the bedroom. | [laugh] It's a very good sofa.
+[whispering] You want to know my dirtiest secret? | [chuckle] I've never washed this shell.
+[groan] It's been six months, and I've forgotten where everything goes. | [sigh] I should empty the dishwasher more.
+[sarcastic] We tried it with the lights on, and she prefers the surprise. | [groan] I can't cook.
+[angry] He had his whole hand up there, and nobody said a word! | [laugh] Puppet shows get away with everything.
+[whispering] I like to watch. | [chuckle] Boats. I like to watch boats.
+[sarcastic] She left her knickers at my place. | [happy] I run a launderette. Tuesdays are busy.
+[surprised] They were at it right there in the shop window! | [chuckle] They were changing the dummies. Lovely display.
+[happy] He finished, rolled over and waited for his treat. | [sarcastic] My dog's doing so well at training.
+[fear] I'm not going in another hot tub. | [sigh] Somebody dropped a carrot in, and I panicked.
+[sarcastic] She said, take your time and use your tongue. | [laugh] I still lost the lollipop contest.
+[groan] He pushed, I pushed, and neither of us got anywhere. | [groan] I hate a revolving door.
+[happy] Everyone on the street's had a go on my wife's. | [happy] She's just bought a trampoline.
+[fear] It's three in the morning, and there's still groaning upstairs! | [chuckle] Somebody make that ghost a tea.
+[sarcastic] I do love a cheeky finger. | [laugh] Fish or chocolate. I'm not fussy.
+[whispering] We met in a car park, and he showed me his in the back of the van. | [chuckle] I bought a lamp. Good price.
+[sigh] There were three of us in the bed, and nobody got any sleep. | [sigh] That dog kicks.
+[sarcastic] It's long, it's warm, and it's been in my aunt's bed for years. | [chuckle] That sausage dog's spoiled.
+[angry] Don't touch it like that! It's sensitive! | [laugh] It's a touchscreen, mate. You're all thumbs.
+[happy] He stood up on the train and gave me his, right in front of everyone. | [chuckle] Seat. Lovely man.
+[whispering] I only want you for your body. | [happy] You've got shoulders, and I need a wardrobe moved.
+[sarcastic] She likes it rough, wet and freezing cold. | [sigh] The sea, mate. Swimmers aren't right in the head.
+[happy] You show me yours, and I'll show you mine! | [laugh] Your score! What's the matter with you?
+[sarcastic] I had three in one night, and I could still walk. | [chuckle] Kebabs. I'm a hero.
+[angry] Four holes, and I miss every time in the dark! | [groan] Buttons. With claws. You try it.
+[happy] I'm a grower, not a shower. | [chuckle] I've got a shed full of leeks.
+[sarcastic] The neighbours hear everything. | [sigh] It isn't passion. I stub all ten toes.
+[sarcastic] I'm terrible at foreplay. | [sigh] I always lose the coin toss. Then we play.
+[crying] She made me wait, she made me beg, and then she shut the window. | [sigh] I only wanted chips.
+[sigh] Nobody's touched it since the divorce. | [sigh] It's a treadmill. I'm not made of energy.
+[happy] My favourite position? | [happy] Goalkeeper. You hardly have to run.
+[whispering] I went all the way with a librarian. | [chuckle] Right to the history section. Very quietly.
+[sarcastic] He's got a big one, and he isn't afraid to use it in traffic. | [groan] Nice horn, mate.
+[sarcastic] She was always on her back with her legs in the air. | [sigh] Worst beetle I've ever dated.
+[sarcastic] We had a quick one in the stationery cupboard. | [chuckle] Meeting. The big room was taken.
+[fear] There's a naked bloke in my bathroom every morning, and he copies me! | [laugh] Oh. Nice mirror.
+[sarcastic] I've got a thing for older women. | [chuckle] It's a stairlift. I'm in sales.
+[angry] I always finish first, and she's furious! | [sigh] It was a three-legged race.
+[surprised] Her husband came home early, and I had to climb out of the window! | [laugh] I'd only come to read the meter.
+[happy] She pulled my cracker, and then she wore my hat! | [chuckle] I love Christmas.
+[sarcastic] It's huge, but it's mostly hair. | [happy] My neighbour's dog. You should see him wet.
+[dramatic] I got a standing ovation in the shower. | [sigh] Well. Everything fell over.
+[sarcastic] He came in, he looked at me, and he fell asleep on my chest. | [happy] That cat's got no manners.
+[sigh] It was over so fast, she asked if I'd started. | [sigh] I can't tell long jokes.
+[whispering] I'm packing, if you know what I mean. | [chuckle] We move house on Friday.
+[sarcastic] She loves a man in uniform. | [sigh] I put on the postman's hat, and she asked where her parcel was.
+[happy] I gave her the best seven minutes of her life. | [chuckle] I make a perfect boiled egg.
+[angry] In, out, in, out, in, out! | [groan] This ticket machine still won't take my card.
+[sarcastic] She asked how I like it in the morning. I showed her. | [sigh] She meant my eggs.
+[crying] I've been bad. I've been very, very bad. | [sigh] At skiing. I've broken four legs.
+[sarcastic] They say it gets better if you do it every day. | [laugh] Flossing. You all lie about it.
+[sigh] My ex was amazing in bed. | [sigh] Slept right through, and never stole the covers.
+[surprised] He whipped it out at dinner and showed everybody! | [groan] Holiday photos. Four hundred of them.
+[sarcastic] It's only strange if you make eye contact. | [chuckle] That's why I eat my banana facing the wall.
+[happy] Rub me the right way, and I'll give you three wishes. | [laugh] I've been spending time with a lamp.
+[sarcastic] I can do it for hours without stopping. | [happy] Complaining. It's a gift.
+[whispering] She's got me wrapped round her little finger. | [sigh] I'm sushi. This is not going well.
+[dramatic] Lights low, music on, just the two of us. | [sigh] And then the toaster set off the alarm.
+[sarcastic] I told her I'd be gentle. | [chuckle] Then I trod on her foot. Ten times. I can't waltz.
+[happy] My wife loves it when I go down. | [happy] To the shops. She gets the telly to herself.
+[sarcastic] Size matters. | [laugh] I bought the small tent. Never again.
+[angry] Not there! Higher! Left a bit! Down! | [groan] We've been hanging this picture since noon.
+[crying] She said, it's not you, it's your breath. | [sigh] I'd had the garlic bread. Worth it.
+[happy] He got down on one knee, and I said, not here! | [chuckle] He was tying his shoe. I'd said yes.
+[sarcastic] Nothing? That one took me a week.
+[groan] That one killed in the rock pool.
+[groan] Tough bloody crowd.
+[sarcastic] Nothing? I've had more laughs at funerals.
+[sigh] Fine. My ex never laughed either.
+[surprised] Everyone on Earth is climbing this one. | [happy] Smile!
+[dramatic] One tower for the whole bloody world. | [happy] Let's show them who's boss.
+[happy] Everybody gets this tower today. | [sarcastic] Most of them are crap at it.
+[dramatic] The whole world climbed this one. | [happy] But who did it sideways? Me!
+[happy] Done for today! | [chuckle] The pub's open somewhere.
+[happy] Somebody write this down. | [laugh] I was brilliant!
+[surprised] An achievement! | [sarcastic] And they said I'd amount to bugger all.

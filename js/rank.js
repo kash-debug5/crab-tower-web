@@ -14,7 +14,6 @@ function share(yes){
 }
 function signedIn(news){
   const was=club.state;Object.assign(club,news,{away:false},was==='failed'&&news.state==='wait'&&{state:was});
-  if(club.child&&save.adult){save.adult=0;store();title();mindYourLanguage();if(view==='set')settings()}         // a child's account never gets the grown-up jokes
   if(club.state==='in'&&was!=='in'){
     club.lists={};club.told={};boast();if(best()&&club.share>0)rank('best '+best());if(view!=='scores'&&club.share)fetchRanks('world');
     if(club.joining&&G.mode==='title'&&club.share>0)say(line('welcome'));

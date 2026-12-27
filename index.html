@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Made by tools/sync.mjs from the page of the app -->
+<!-- After a change to any file run tools/build.mjs: it renews the marks behind the file names -->
 <meta charset="utf-8">
 <title>Crab Tower</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="A pixel crab, a tall tower and soup that keeps rising. Climb as high as you can with a crab who never stops talking. Free, without ads, on phones, tablets and computers.">
+<meta name="description" content="For adults only. A pixel crab, a tall tower and soup that keeps rising. He swears, he tells filthy jokes, and you can race your friends with a code. Free, without ads, on phones, tablets and computers.">
+<meta name="rating" content="adult">
 <meta name="theme-color" content="#2fa9bd">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crab Tower">
-<meta property="og:description" content="A pixel crab, a tall tower and soup that keeps rising. Climb as high as you can with a crab who never stops talking. Free, without ads, on phones, tablets and computers.">
+<meta property="og:description" content="For adults only. A pixel crab, a tall tower and soup that keeps rising. He swears, he tells filthy jokes, and you can race your friends with a code. Free, without ads, on phones, tablets and computers.">
 <meta property="og:image" content="icons/icon-512.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -29,14 +30,20 @@ window.addEventListener('error',function(e){
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="preload" as="image" href="web/scene.png?v=8159c637b6">
 <link rel="stylesheet" href="font.css?v=d6c35bceeb">
-<link rel="stylesheet" href="style.css?v=6f7868af05">
-<link rel="stylesheet" href="web/web.css?v=9638336b10">
+<link rel="stylesheet" href="style.css?v=b49b96911f">
+<link rel="stylesheet" href="web/web.css?v=7c9b7aef14">
 </head>
 <body>
-<div id="load" role="progressbar" aria-label="Loading Crab Tower" aria-valuemin="0" aria-valuemax="100" data-parts="21">
+<div id="load" role="progressbar" aria-label="Loading Crab Tower" aria-valuemin="0" aria-valuemax="100" data-parts="22">
   <canvas id="lc" data-scene="web/scene.png?v=8159c637b6" aria-hidden="true"></canvas>
   <p id="tip"></p>
   <button id="begin" class="go" hidden>Play</button>
+  <section id="adults" class="board" role="dialog" aria-modal="true" aria-labelledby="ah" hidden>
+    <h2 id="ah">Adults only</h2>
+    <p id="at" aria-live="polite"></p>
+    <div id="picks"></div>
+    <button id="mind" aria-pressed="false" hidden>Don't ask me again<b>Off</b></button>
+  </section>
   <noscript>Crab Tower needs JavaScript. Please switch it on in your browser and load the page again.</noscript>
 </div>
 <div id="turn" role="status"><i></i>Please hold your phone upright.<br>The tower is tall!</div>
@@ -61,7 +68,7 @@ window.addEventListener('error',function(e){
 <div id="hint" aria-live="polite" hidden></div>
 
 <section id="title">
-  <div id="bar"><span id="coin" role="img"><i class="ic pearl"></i><b id="prl">0</b></span><button id="mrank" hidden><i class="ic cup"></i><b id="place"></b></button><button id="mset" aria-label="Settings"><svg aria-hidden="true" viewBox="0 0 11 11"><path d="M4 0h3v2H4zM4 9h3v2H4zM0 4h2v3H0zM9 4h2v3H9zM1 1h2v2H1zM8 1h2v2H8zM1 8h2v2H1zM8 8h2v2H8zM2 2h7v7H2zM4 4v3h3V4z" fill-rule="evenodd"/></svg></button></div>
+  <div id="bar"><span id="coin" role="img"><i class="ic pearl"></i><b id="prl">0</b></span><button id="mrank" hidden><i class="ic cup"></i><b id="place"></b></button><button id="mset" class="grown" aria-label="Settings, this game is for adults only"><svg aria-hidden="true" viewBox="0 0 11 11"><path d="M4 0h3v2H4zM4 9h3v2H4zM0 4h2v3H0zM9 4h2v3H9zM1 1h2v2H1zM8 1h2v2H8zM1 8h2v2H1zM8 8h2v2H8zM2 2h7v7H2zM4 4v3h3V4z" fill-rule="evenodd"/></svg></button></div>
   <img id="logo" src="logo.png?v=b7d943d1e1" alt="Crab Tower">
   <p id="ti"></p>
   <div class="row"><button id="go" class="go">Start climbing</button><button id="fresh" hidden>New climb</button><button id="daily" hidden>Daily</button></div>
@@ -78,8 +85,12 @@ window.addEventListener('error',function(e){
   <div id="v-goals"><div id="aims" class="tabs"></div><p id="gln"></p><button id="center" hidden>Open Game Center</button><ul id="gls" class="goals"></ul><ul id="fts" class="goals" hidden></ul></div>
   <div id="v-race">
     <div id="who"><span id="mug" aria-hidden="true"></span><p id="nick"></p><button id="dub">New name</button></div>
+    <div id="ticket" hidden><p>Game code<b id="code" role="img"></b></p><button id="invite"></button></div>
+    <div id="slots" role="img" hidden></div>
     <div id="crew" hidden></div><div id="laps" class="tabs" hidden></div>
-    <p id="brag" hidden></p><p id="news" aria-live="polite"></p><div id="races" hidden></div><button id="open" class="go"></button>
+    <p id="brag" hidden></p><p id="news" aria-live="polite"></p>
+    <div id="digits" hidden></div>
+    <div id="moves"><button id="open" class="go"></button><button id="other"></button></div>
   </div>
   <div id="v-scores"><div id="clubs" class="tabs" hidden></div><div id="ranks"><ol id="tops" class="tops" aria-label="High scores"></ol><p id="none" aria-live="polite"></p><button id="join" class="go" hidden></button> <button id="nope" hidden></button></div><p id="sums"></p></div>
   <div id="v-set"><div id="rows"></div><p id="about" aria-live="polite"></p><div id="gate" hidden><p id="sum"></p><div id="answers"></div></div></div>
@@ -114,24 +125,25 @@ Your scores, pearls, outfits and ghost in this browser will be gone for good.</p
 </div>
 </main>
 
-<script src="web/browser.js?v=287534318f"></script>
+<script src="web/browser.js?v=5efbe441b0"></script>
 <script src="js/core.js?v=89a427208f"></script>
 <script src="js/crab.js?v=5b6cb7dc30"></script>
 <script src="js/level.js?v=05d96c2739"></script>
-<script src="js/state.js?v=d000baa014"></script>
+<script src="js/state.js?v=88df295c0e"></script>
 <script src="js/sound.js?v=534af7bca9"></script>
 <script src="js/play.js?v=868064de94"></script>
 <script src="js/draw.js?v=aea2b3b077"></script>
-<script src="js/jokes.js?v=680dde8a5d"></script>
-<script src="js/talk.js?v=b60644fc9f"></script>
-<script src="js/rank.js?v=80b2949adf"></script>
-<script src="js/race.js?v=5845d3556a"></script>
+<script src="js/jokes.js?v=18b6db64ce"></script>
+<script src="js/talk.js?v=4dfb71180b"></script>
+<script src="js/rank.js?v=dfb938f767"></script>
+<script src="js/meet.js?v=c10829314c"></script>
+<script src="js/race.js?v=9149cda8c0"></script>
 <script src="js/ghost.js?v=16b48979d6"></script>
 <script src="js/daily.js?v=fcdff5cb56"></script>
 <script src="js/feats.js?v=d3014a22cf"></script>
-<script src="js/privacy.js?v=9e136e299b"></script>
-<script src="js/ui.js?v=5d2b2f3c26"></script>
-<script src="web/site.js?v=7f3d8b39c5"></script>
+<script src="js/privacy.js?v=f85698c84c"></script>
+<script src="js/ui.js?v=a48cdc9c79"></script>
+<script src="web/site.js?v=b9568e3186"></script>
 <script>
 if(window.crabLost||!window.crabReady)(function(){
   var load=document.getElementById('load'),tip=document.getElementById('tip');load.className='lost';load.removeAttribute('role');document.getElementById('lc').style.display='none';

@@ -1,7 +1,7 @@
 {
   "name": "Crab Tower",
   "short_name": "Crab Tower",
-  "description": "A pixel crab, a tall tower and soup that keeps rising. Climb as high as you can.",
+  "description": "For adults only. A pixel crab, a tall tower and soup that keeps rising. Climb as high as you can, or race your friends with a code.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

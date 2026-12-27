@@ -35,7 +35,7 @@ function title(){
   const r=save.run,b=best(),next=HATS[hatFor(b)+1];
   $('go').textContent=r?'Continue':'Start climbing';$('fresh').hidden=!r;wealth();
   $('ti').textContent=r?`Tower ${r.n}, ${ZONES[r.cp].toLowerCase()}\n${num(r.score)} points so far`:b?`Best ${num(b)}`+(next?`\n${next.name} at ${num(next.s)}`:''):'Hot soup is rising.\nHow high can you climb?';
-  $('mcrab').className=canBuy()?'new':'';$('mgoals').className=save.proud?'new':'';$('daily').hidden=!ready();$('daily').className=dayNow().tries?'':'new';$('mset').className=save.adult?'grown':'';$('mrace').hidden=!linked();badge();
+  $('mcrab').className=canBuy()?'new':'';$('mgoals').className=save.proud?'new':'';$('daily').hidden=!ready();$('daily').className=dayNow().tries?'':'new';$('mrace').hidden=!linked();badge();
 }
 
 /* ---------- sheets: wardrobe, goals, friends, scores, settings, privacy ---------- */
@@ -54,7 +54,7 @@ function sheet(v){
   if(v==='privacy')papers();
   $('sheet').scrollTop=0;
 }
-const back=()=>sheet(view==='privacy'?'set':'');
+const back=()=>{if(view!=='race'||!undial())sheet(view==='privacy'?'set':'')};
 const PARTS=[['shell','Shell',SHELLS],['eyes','Eyes',EYES],['hat','Hats',HATS],['trail','Trail',TRAILS]];
 const statue=()=>({on:true,vx:0,vy:0,walk:0,look:0,face:1,inv:0,dead:0,grip:0,rig:newRig(),trace:[]});
 let tab=0,look=null;
@@ -92,10 +92,10 @@ function rehearse(dt){
   x.drawImage(stage,0,0);specks(x,q.parts,v=>v,true);q.talk=mouthing();puppet(q,look,q.t,c>5.2?'dance':'');blit(x,q.x,q.y,q);
 }
 function settings(news){
-  const adult=save.adult>0,rows=[['snd','Music and sound',!save.mute],['voice','Crab voice',save.voice],['ghost','Race my ghost',save.ghost]];if(club.state==='in')rows.push(['share','Share my scores',club.share>0]);if(!club.child)rows.push(['adult','Adult jokes',adult]);if(adult)rows.push(['keep','Keep them on',save.adult>1]);
+  const rows=[['snd','Music and sound',!save.mute],['voice','Crab voice',save.voice],['ghost','Race my ghost',save.ghost]];if(club.state==='in')rows.push(['share','Share my scores',club.share>0]);rows.push(['check','Age check',save.adult<2]);
   const more=document.createElement('button');more.textContent='Privacy';more.onclick=()=>sheet('privacy');
   $('rows').replaceChildren(...rows.map(([k,name,on])=>{const b=document.createElement('button'),s=document.createElement('b');b.textContent=name;s.textContent=on?'On':'Off';b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.append(s);b.onclick=()=>flick(k);return b}),more);
-  $('about').textContent=news||(club.child?'There are no adult jokes on this Apple Account.':adult?save.adult>1?'Adult jokes stay on, even after the game is closed.':'Adult jokes switch off by themselves when the game is closed.':'Adult jokes are for players 18 and over. He swears, drinks and has no shame.');
+  $('about').textContent=news||(save.adult>1?'The game starts without asking for your age. Switch the check on if children use this device.':'This game is for adults only, so it asks for your age every time you come back.');
   $('gate').hidden=true;$('rows').hidden=$('about').hidden=false;
 }
 function flick(k){
@@ -104,25 +104,12 @@ function flick(k){
   if(k==='ghost')save.ghost=!save.ghost;
   if(k==='voice'){save.voice=!save.voice;hush();if(save.voice)say('Is this thing on?')}
   if(k==='share'){if(club.share<1){club.share=0;board='world';return sheet('scores')}share(false);return settings('New scores stay on this device. Privacy says how to have the old ones removed.')}
-  if(k==='adult'){if(save.adult)save.adult=0;else return checkAge()}
-  if(k==='keep')save.adult=save.adult>1?1:2;
+  if(k==='check')save.adult=save.adult>1?0:2;
   store();settings();
 }
-// Adult jokes need an age check. On newer devices Apple answers it, with a parent in charge of a child's account (see AgeCheck.swift).
-// Where Apple cannot tell, there is the sum. The answer is used once and not kept.
-function checkAge(){
-  if(!bridge().age)return ask();
-  $('rows').hidden=true;$('about').textContent='One moment. Apple checks whether you are 18 or over.';native('age','18');
-}
-function aged({answer}){
-  if(view!=='set'||save.adult)return;
-  if(answer==='adult')grow();else if(answer==='none')ask();
-  else settings({young:'Adult jokes are only for players 18 and over.',secret:'Adult jokes stay off, because your age range was not shared.'}[answer]||'Apple could not check your age. Please try again later.');
-}
-const grow=()=>{save.adult=1;store();settings();sfx.goal();say(line('grown'))};
 // The grown-ups' check: a sum with one chance. A wrong answer locks it for a minute, even if the game is restarted.
 let gate=null;
-function ask(why='Grown-ups only.\nYou must be 18 or over.',then=grow){
+function ask(why,then){
   gate=[why,then];
   const wait=Math.ceil((save.wait-Date.now())/1000);$('rows').hidden=$('about').hidden=true;$('gate').hidden=false;$('answers').replaceChildren();
   if(wait>0){$('sum').textContent=`Locked for ${wait} seconds.\nPlease ask a grown-up.`;return}
@@ -191,7 +178,7 @@ $('mcrab').onclick=()=>sheet('crab');$('mgoals').onclick=()=>sheet('goals');$('m
 $('buy').onclick=()=>{const k=PARTS[tab][0];if(buy(k,look[k])){sfx.buy();buzz('success');doll.rig.cheer=1;say(line('buy'));rack()}else sfx.no()};
 const halt=()=>race.on?raceMenu(!race.menu):G.mode==='pause'?ui('play'):pause();
 $('pz').onclick=()=>{halt();$('pz').blur()};
-$('open').onclick=()=>{sfx.tap();race.state==='room'?startRace():openRoom()};$('dub').onclick=()=>{sfx.tap();save.name=(save.name+1)%NAMES.length;store();lobby()};
+$('open').onclick=()=>{sfx.tap();race.state==='room'?startRace():openRoom()};$('other').onclick=other;$('invite').onclick=()=>{sfx.tap();invite()};$('dub').onclick=()=>{sfx.tap();save.name=(save.name+1)%NAMES.length;store();lobby()};
 const loud=()=>{$('wav').style.display=save.mute?'none':'';$('snd').setAttribute('aria-pressed',!save.mute)};
 const mute=()=>{save.mute=!save.mute;store();if(save.mute)hush();audio();loud();$('snd').blur()};
 $('snd').onclick=mute;loud();
@@ -210,6 +197,7 @@ addEventListener('keydown',e=>{
   if(echoed(e)||e.ctrlKey||e.metaKey||e.altKey||!arrived)return;
   if(e.code==='KeyM')return mute();
   if(e.code==='Escape'&&view)return refocus(back);
+  if(view==='race'&&race.state==='dial'){const d=/^(?:Digit|Numpad)(\d)$/.exec(e.code);if(d||e.code==='Backspace'){e.preventDefault();return dialled(d?d[1]:-1)}}      // a code can be typed as well
   if(e.code==='KeyP'||e.code==='Escape')return halt();
   const k=MAP[e.code],box=front();
   if(box)return browse(e,box);
@@ -370,6 +358,12 @@ function frame(now){
   draw();if(view==='crab')rehearse(dt);
   chatter(dt);music();hud();prepare();if((glance+=dt)>1){glance=0;feats()}
 }
+// While another tab is in front, the browser draws no frames. A game with friends goes on all the same: a worker keeps the time for it.
+let shift=null;
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden||!race.state){shift?.terminate();shift=null;return}
+  try{shift||=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),33)'])));shift.onmessage=()=>{const now=performance.now(),dt=Math.min(.1,(now-last)/1000);last=now;for(let n=Math.round(dt*120);n-->0;)step(1/120)}}catch(e){}
+});
 const atGround=()=>{const c=G.cp;if(c){place(0);G.cp=c}};       // the title always shows the foot of the tower
 // The logo glides from where the loading screen left it to its place on the title. The app calls this when the loading screen lifts.
 function enter(mid=innerHeight/2){
@@ -385,7 +379,7 @@ async function rehearsal(until){
     climb=(n,cp)=>{newRun({n,cp,time:0,got:[],shells:[],score:0,topm:0,id:0});ui('play');const q=level.pl.filter(q=>q.z===cp)[9];p.x=q.x+q.w/2;p.y=q.y;p.on=q;G.cam=camGoal();G.soup=p.y+70;G.wait=9;p.inv=0},
     acts=[()=>{sfx.tap();for(let i=0;i<16;i++)skin(RAINBOW,i/8)},()=>{climb(1,0);G.combo=20;rave();note('Goal done');hint('Swipe')},()=>{climb(5,1);G.pan={d:1,x:60,y:p.y-8,t:0,a:0,dead:0}},()=>{climb(6,3);G.gey={x:88,t:1.3};say(line('joke'));chatter(.1)},()=>chatter(.4),
       ()=>{climb(1,1);ghost.q={...statue(),x:60,y:p.y,wear:{...save.wear,shell:SPOOK},trace:[{x:50,y:p.y,l:.2}]}},()=>{ghost.q.gone=true},()=>{ghost.q=null;pause()},()=>{climb(1,1);G.hearts=1;hurt(1,'gull')},()=>{for(let i=0;i<99;i++)step(1/120)},()=>lose(),()=>{for(let i=0;i<40;i++)step(1/120)},()=>{climb(1,3);win();$('end').hidden=false},
-      ()=>{ui('title');sheet('goals')},()=>{aim=1;goalsPage()},()=>sheet('day'),()=>sheet('race'),()=>sheet('scores'),()=>{sheet('set');ask()},()=>sheet('privacy'),()=>{sheet('crab');rehearse(.02)},...[1,2,3].map(k=>()=>{tab=k;rack();rehearse(.02)})];
+      ()=>{ui('title');sheet('goals')},()=>{aim=1;goalsPage()},()=>sheet('day'),()=>sheet('race'),()=>sheet('scores'),()=>sheet('set'),()=>sheet('privacy'),()=>{sheet('crab');rehearse(.02)},...[1,2,3].map(k=>()=>{tab=k;rack();rehearse(.02)})];
   acting=true;if(ac)out=ac.createGain();                                    // the sounds go nowhere
   try{for(const act of acts){if(arrived||performance.now()>until)break;act();draw();hud();await next()}}catch(e){console.error(e)}
   tab=aim=0;sheet('');out=loud;for(const k in save)delete save[k];Object.assign(save,JSON.parse(keep));hint('');toast('');note('');ghost.q=null;talk.on=talk.busy=false;$('say').hidden=true;look=null;chunks.clear();acting=false;

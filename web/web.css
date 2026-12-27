@@ -1,5 +1,5 @@
-/* What only the web version has: the loading screen, a guide to the keys, and a request to hold the phone upright.
-   Everything else comes from style.css, which is the same as in the app. */
+/* What belongs to the browser: the loading screen, the question for the age, a guide to the keys, and a request to hold the phone upright.
+   Everything else is in style.css. */
 /* some browsers darken pages by themselves at night; this one has its own colours */
 :root{color-scheme:only light}
 html{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -15,6 +15,10 @@ button{-webkit-tap-highlight-color:transparent}
 #tip{position:absolute;left:16px;right:16px;top:calc(var(--mid,50%) + 222px);margin:0;text-wrap:balance}
 #load.set #tip{top:calc(var(--mid,50%) + 238px)}#load.low #tip{display:none}
 #begin{position:absolute;left:50%;top:calc(var(--mid,50%) + 168px);transform:translateX(-50%);min-width:168px;text-shadow:none}
+/* the question before the game: nobody under 18 gets in */
+#load.ask{cursor:default}#load.ask::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(24,12,40,.6)}#load.ask #tip,#load.ask #begin{display:none}
+#adults{top:50%;transform:translate(-50%,-50%);z-index:2;max-height:calc(100% - 24px);color:var(--ink);text-shadow:none}#adults p{white-space:pre-line}
+#picks{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:4px}#picks:empty{display:none}#picks button{min-height:56px}#adults #mind{display:flex;justify-content:space-between;align-items:center;gap:12px;width:calc(100% - 8px);min-height:52px;margin:18px 4px 4px;text-align:left}#mind b{flex:none}#mind.on b{color:var(--red)}
 #load noscript{position:absolute;inset:auto 16px 32px}
 
 /* the keys, on the sky beside the tower */

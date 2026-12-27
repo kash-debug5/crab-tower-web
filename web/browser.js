@@ -1,13 +1,12 @@
 /* ---------- the browser as the game's home ---------- */
-// On iPhone and iPad an app surrounds the game: it shows the loading screen, plays the crab's recordings and moves the little motor
-// in the phone. Here the browser does all that. This file comes first and answers the messages the game sends to its app, so the
-// game itself is the same in both.
+// The loading screen, the question for the player's age, the crab's voice and the little motor in a phone. This file comes first and
+// answers the messages that the game sends to its surroundings (see bridge() in core.js).
 const web=(()=>{
-  const at=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches,fingers=matchMedia('(pointer:coarse)').matches,local=location.protocol==='file:',trial=/[?&]offline\b/.test(location.search);
+  const root=document.documentElement,at=id=>document.getElementById(id),still=matchMedia('(prefers-reduced-motion:reduce)').matches,fingers=matchMedia('(pointer:coarse)').matches,local=location.protocol==='file:',trial=/[?&]offline\b/.test(location.search);
   const me={begun:false,offer:null,installed:()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true};
 
   /* ---------- the voice ---------- */
-  // Every line has its recording in the folder "voice", named after the text it holds (64-bit FNV-1a, the same way the app does it).
+  // Every line has its recording in the folder "voice", named after the text it holds (64-bit FNV-1a, see tools/record-voice).
   const letters=new TextEncoder(),nameOf=line=>{let h=0xcbf29ce484222325n;for(const b of letters.encode(line))h=(h^BigInt(b))*0x100000001b3n&0xffffffffffffffffn;return h.toString(16).padStart(16,'0')};
   const clips=new Map();                                                    // recordings on their way or already here, by name
   function get(line,later){
@@ -18,17 +17,17 @@ const web=(()=>{
   let turn=0,stop=()=>{},later;
   // Says one or more lines, one per row, and cuts off whatever he was saying. An empty text just stops him.
   async function say(text){
-    const mine=++turn,lines=text.split('\n').filter(Boolean);stop();stop=()=>{};if(!lines.length)return;
+    const mine=++turn,lines=text.split('\n').filter(Boolean);stop();stop=()=>{};if(!lines.length||document.hidden)return;
     for(const line of lines){
-      const sound=await Promise.race([load(line).catch(()=>null),new Promise(r=>setTimeout(r,3500))]);if(mine!==turn)return;
-      const said=sound&&await play(sound);if(mine!==turn)return;if(!said)return speechless(line);
+      const sound=await Promise.race([load(line).catch(e=>e.message==='404'?'':null),new Promise(r=>setTimeout(r,3500))]);if(mine!==turn)return;
+      const said=sound&&await play(sound);if(mine!==turn)return;if(!said)return speechless(line,local||sound==='');
     }
     spoken();setTimeout(stock,400);
   }
   // No recording, because there is no internet or the browser cannot play it: for a while the game goes on as it does without a
-  // voice, with a blip for every other letter.
-  function speechless(line){
-    delete app.say;clearTimeout(later);later=setTimeout(()=>{app.say=voice},20000);
+  // voice, with a blip for every other letter. If only this line has none yet, he has his voice back for the next one.
+  function speechless(line,only){
+    delete app.say;clearTimeout(later);later=setTimeout(()=>{app.say=voice},only?1500+line.length*62:20000);
     duck(false);if(talk.on)talk.len=Math.max(talk.t+1.2,talk.t+1.5+(line.length-talk.t*34)*.062);
   }
   // Opened straight from the disk, a page may not read files, but it may still play them.
@@ -43,23 +42,22 @@ const web=(()=>{
   // He takes his lines from shuffled piles, so the next line of every pile is known. It is fetched while nothing else needs the
   // connection, and he never has to wait for his voice.
   const SOON=['riddle','laugh','start','joke','confess','die','boiled','banter'],
-    NEVER=['join','welcome','alone','joined','ready','taunt','pass','passed','hop','step','sunk','back','first','last'];      // about friends and world rankings, which need the app
+    MATES=['alone','joined','ready','taunt','pass','passed','hop','step','sunk','back','first','last'],      // only while friends are around
+    NEVER=['join','welcome'];                                               // about a world ranking, which the website does not have
   let busy=false;
   async function stock(){
     if(busy||local||!ready||save.mute||!save.voice||navigator.connection?.saveData)return;busy=true;
-    try{for(const k of new Set([...SOON,...Object.keys(LINES)]))if(!NEVER.includes(k))for(const grown of grownUp()?[true,false]:[false]){
-      const pile=LINES[k][grown?1:0],key=k+(grown?'!':'');if(!pile?.length)continue;
-      if(!decks[key]?.length)decks[key]=pile.map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
-      for(const line of pile[decks[key][decks[key].length-1]].replaceAll('{soup}',SOUPS[(G.n-1)%5].name.toLowerCase()).split('|'))await get(line,true).catch(()=>{});
+    try{for(const k of new Set([...race.state?MATES:SOON,...Object.keys(LINES)]))if(!NEVER.includes(k)&&(race.state||!MATES.includes(k))){
+      shuffle(k);for(const line of LINES[k][decks[k][decks[k].length-1]].replaceAll('{soup}',SOUPS[(G.n-1)%5].name.toLowerCase()).split('|'))await get(line,true).catch(()=>{});
     }}finally{busy=false}
   }
 
-  // An installed game gets all of his lines, about 15 MB, so he also talks without internet. It happens between climbs, never on a
-  // mobile connection, and the lines for adults only come along if they are switched on.
+  // An installed game gets all of his lines, about 27 MB, so he also talks without internet. It happens between climbs, and never on a
+  // mobile connection.
   const nap=ms=>new Promise(r=>setTimeout(r,ms));
   async function hoard(){
     const net=navigator.connection;if(!(trial||me.installed())||!navigator.serviceWorker?.controller||net?.saveData||net?.type==='cellular'||save.mute||!save.voice)return;
-    const lines=Object.keys(LINES).filter(k=>!NEVER.includes(k)).flatMap(k=>grownUp()?LINES[k].flat():LINES[k][0]).flatMap(l=>l.includes('{soup}')?SOUPS.map(q=>l.replaceAll('{soup}',q.name.toLowerCase())):[l]).flatMap(l=>l.split('|'));
+    const lines=Object.keys(LINES).filter(k=>!NEVER.includes(k)).flatMap(k=>LINES[k]).flatMap(l=>l.includes('{soup}')?SOUPS.map(q=>l.replaceAll('{soup}',q.name.toLowerCase())):[l]).flatMap(l=>l.split('|'));
     const box=(await caches.keys()).find(n=>n.startsWith('crabtower-voice-')),had=new Set(box?(await(await caches.open(box)).keys()).map(q=>q.url):[]);
     for(const l of lines){
       const u=new URL(`voice/${nameOf(l)}.m4a`,location).href;if(had.has(u))continue;
@@ -117,27 +115,60 @@ const web=(()=>{
       const here=performance.getEntriesByType('resource').filter(q=>/\.(js|css)(\?|$)/.test(q.name)).length/parts,goal=ready?1:.9*Math.max(Math.min(1,here)*.8,1-Math.exp(-time/4));
       full=Math.min(goal,full+Math.max(.015,(goal-full)*.25));box.setAttribute('aria-valuenow',Math.round(full*100));
       if(ready&&full>=1){
-        if(save.mute){lift();return enter(mid)}                               // nothing to wake up, so nothing to press
-        open=true;box.classList.add('set');for(const a of['role','aria-label','aria-valuenow'])box.removeAttribute(a);at('begin').hidden=false;if(!fingers)at('tip').textContent='or press any key';
+        if(save.mute&&known())return go();                                    // nothing to ask, and nothing to wake up
+        open=true;box.classList.add('set');for(const a of['role','aria-label','aria-valuenow'])box.removeAttribute(a);if(!known())check();else{at('begin').hidden=false;if(!fingers)at('tip').textContent='or press any key'}
       }
       else if(time>25&&!ready)at('tip').textContent='Still loading. Try reloading the page.';
-    }else if([...navigator.getGamepads?.()||[]].some(p=>p?.buttons.some(b=>b.pressed)))return begin();
+    }else{
+      const now=new Set();for(const c of navigator.getGamepads?.()||[])c?.buttons.forEach((b,i)=>{if(b.pressed)now.add(i)});
+      const more=[...now].filter(i=>!holding.has(i));holding=now;if(more.length){if(!asking)return begin();choose({code:{0:'Enter',12:'ArrowUp',13:'ArrowDown',14:'ArrowLeft',15:'ArrowRight'}[more[0]]})}
+    }
     paint(still?0:time);
   }
   function lift(){gone=true;box.classList.add('off');setTimeout(()=>box.remove(),450)}
   // The first press wakes up the sound, and the effects are put on tape once the logo is in its place. The press must not reach a button of the title as well.
   function rouse(){if(!me.begun){me.begun=true;setTimeout(studio,1100)}audio()}
   function begin(e){
-    if(!open||gone)return;e?.preventDefault();e?.stopImmediatePropagation();
-    if(local)player.play().catch(()=>{});rouse();lift();enter(mid);
+    if(!open||gone||asking)return;e?.preventDefault();e?.stopImmediatePropagation();
+    if(local)player.play().catch(()=>{});rouse();go();
+  }
+  // Into the game, and straight to a friend's game if an invitation brought the player here.
+  function go(){lift();enter(mid);if(!invited()&&passed){talk.next=9;setTimeout(()=>{if(G.mode==='title'&&!view&&!talk.on)window.say(line('grown'))},900)}}
+
+  /* ---------- adults only ---------- */
+  // He swears and tells filthy jokes. So before there is anything to hear, the game asks for the player's age, and then for a sum,
+  // because a child can press "yes" as well. A wrong answer locks the door for a minute, even if the page is loaded again. The right
+  // one counts until the tab is closed, or for good on this device if the player wants that (then save.adult is 2).
+  const known=()=>{try{return save.adult>1||sessionStorage.getItem('crabtower.adult')==='1'}catch(e){return save.adult>1}};
+  let asking=false,passed=false,holding=new Set();
+  function card(text,...answers){
+    at('at').textContent=text;at('mind').hidden=true;at('picks').replaceChildren(...answers.map(([name,act])=>{const b=document.createElement('button');b.textContent=name;b.onclick=act;return b}));
+    if(root.classList.contains('keys'))at('picks').firstChild?.focus();
+  }
+  function check(){asking=true;box.classList.add('ask');at('adults').hidden=false;if(save.wait>Date.now())locked();else card('The crab in this game swears, drinks and tells filthy jokes.\nAre you 18 or over?',['Yes',sum],['No',()=>card('Then this tower is not for you yet.\nCome back when you are 18!')])}
+  function sum(){
+    rouse();const a=13+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*4),right=a*b;
+    card(`Grown-ups can do sums.\nWhat is ${a} x ${b}?`,...[right,right+10,right-b,right+a].sort(()=>Math.random()-.5).map(v=>[v,()=>v===right?pass():fail()]));at('mind').hidden=false;
+  }
+  function fail(){save.wait=Date.now()+60000;store();sfx.no();locked()}
+  function locked(){const s=Math.ceil((save.wait-Date.now())/1000);if(s<1)return check();card(`That was wrong.\nThe door is locked\nfor ${s} seconds.`);setTimeout(locked,500)}
+  function pass(){
+    try{sessionStorage.setItem('crabtower.adult','1')}catch(e){}if(at('mind').className){save.adult=2;store()}
+    asking=false;passed=true;sfx.goal();begin();
+  }
+  at('mind').onclick=()=>{const b=at('mind'),on=!b.className;b.className=on?'on':'';b.setAttribute('aria-pressed',on);b.lastChild.textContent=on?'On':'Off'};
+  // the same without a mouse: arrows and Tab go through the buttons, Return and Space press one
+  function choose(e){
+    const l=[...at('adults').querySelectorAll('button')].filter(b=>!b.hidden),i=l.indexOf(document.activeElement),way={ArrowLeft:-1,ArrowUp:-1,ArrowRight:1,ArrowDown:1}[e.code]||(e.code==='Tab'?e.shiftKey?-1:1:0);
+    if(way||/^(Space|(Numpad)?Enter)$/.test(e.code)){e.preventDefault?.();e.stopImmediatePropagation?.();root.classList.add('keys');if(way||i<0)l[i<0?0:(i+way+l.length)%l.length]?.focus();else if(!e.repeat)l[i].click()}
   }
   box.addEventListener('click',begin);
-  addEventListener('keydown',e=>{if(gone||e.ctrlKey||e.metaKey||e.altKey||/^(Tab|Escape|F\d+|(Shift|Control|Alt|Meta|OS).*|CapsLock)$/.test(e.code))return;if(!e.repeat)begin(e)},true);
+  addEventListener('keydown',e=>{if(gone||e.ctrlKey||e.metaKey||e.altKey)return;if(asking)return choose(e);if(/^(Tab|Escape|F\d+|(Shift|Control|Alt|Meta|OS).*|CapsLock)$/.test(e.code))return;if(!e.repeat)begin(e)},true);
   addEventListener('resize',()=>{if(!gone){fit();paint(0)}});fit();requestAnimationFrame(tick);
 
   /* ---------- keys ---------- */
   // Remote controls of television sets and some keyboards only say what is printed on the key, and the game asks where it is.
-  const CODES={Enter:'Enter',Escape:'Escape',Tab:'Tab',' ':'Space',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight',ArrowUp:'ArrowUp',ArrowDown:'ArrowDown',a:'KeyA',d:'KeyD',w:'KeyW',s:'KeyS',p:'KeyP',m:'KeyM',f:'KeyF'};
+  const CODES={Enter:'Enter',Escape:'Escape',Tab:'Tab',' ':'Space',ArrowLeft:'ArrowLeft',ArrowRight:'ArrowRight',ArrowUp:'ArrowUp',ArrowDown:'ArrowDown',a:'KeyA',d:'KeyD',w:'KeyW',s:'KeyS',p:'KeyP',m:'KeyM',f:'KeyF',Backspace:'Backspace'};for(let d=0;d<10;d++)CODES[d]='Digit'+d;
   for(const t of['keydown','keyup'])addEventListener(t,e=>{
     const code=!e.code&&CODES[e.key?.length===1?e.key.toLowerCase():e.key];if(!code)return;
     e.preventDefault();e.stopImmediatePropagation();dispatchEvent(new KeyboardEvent(t,{code,key:e.key,shiftKey:e.shiftKey,repeat:e.repeat,cancelable:true}));

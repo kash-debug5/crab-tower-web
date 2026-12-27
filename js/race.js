@@ -1,20 +1,22 @@
 /* ---------- races with friends ---------- */
-// Everybody plays on their own iPhone or iPad and sees the others climb the same tower. Party.swift finds the devices nearby
-// and carries the messages. Whoever opens the race is the host: that device picks the tower, stirs the soup and decides who
-// was first, and what the others send goes through it. Nothing that arrives is trusted: names come from NAMES, remarks from
-// LINES, and every number is checked, so a stranger on the same Wi-Fi can bring a crab along and nothing else.
+// Everybody plays on their own device and sees the others climb the same tower. Whoever opens a game is its host and gets a code for
+// it, and meet.js carries the messages. The host's device picks the tower, stirs the soup and decides who was first, and what the
+// others send goes through it. Nothing that arrives is trusted: names come from NAMES, remarks from LINES, and every number is
+// checked, so a stranger who guesses a code can bring a crab along and nothing else.
 const NAMES=['Pinchy','Snappy','Clawdia','Sheldon','Barnacle','Nipper','Bubbles','Scuttle','Pickles','Biscuit','Noodle','Turbo','Wobbles','Ziggy','Peanut','Waffles','Nacho','Tank','Duchess','Pebbles','Salty','Captain','Crusty','Sir Claw','Big Red','Tiny','Rocket','Muffin','Spud','Bandit','Dumpling','Gizmo'];
 const CREW=4,PLACES=['1st','2nd','3rd','4th'];
 const T0=100,READY=3.6;                      // the race clock starts at T0, and everybody may go READY seconds later
-const BEHIND=.12;                            // friends are shown this many seconds late, so that a slow message is not seen as a jerk
-// state: '' (not here), look (for races), join (knocking) or room. crew: everybody in the room, the host first. on: a race is
-// running or its result is on show, done: it has been decided.
-const race={state:'',host:false,me:0,crew:[],others:[],near:[],grown:false,long:false,trouble:'',who:'',quote:'',knock:0,on:false,done:false,menu:false,n:0,count:0,tick:0,quiet:0,soup:0,frost:0,claims:[],verdict:0,claimed:false,winner:-1,show:0,place:1,last:null,yell:null};
+const BEHIND=[.12,.35];                      // friends are shown this many seconds late, so that a slow message is not seen as a jerk. How many depends on the line
+// state: '' (not here), look (open a game or join one), dial (typing a code), join (knocking) or room. code: of this game, typed: what
+// has been typed so far. crew: everybody in the room, the host first. on: a race is running or its result is on show, done: it has
+// been decided. link: a guest's line to the host. nobody: there is no game with this code right now. misses: failed tries to get online.
+// tally: how often everybody has won, so that friends who drop out and come back keep their wins.
+const race={state:'',host:false,me:0,crew:[],others:[],code:'',typed:'',past:'',again:false,link:0,nobody:false,misses:0,tally:new Map(),long:false,trouble:'',who:'',quote:'',knock:0,on:false,done:false,menu:false,n:0,count:0,tick:0,quiet:0,soup:0,frost:0,claims:[],verdict:0,claimed:false,winner:-1,order:[],show:0,place:1,last:null,yell:null};
 // Two devices can only race with the same towers and the same lines, so each sends this mark of its version along.
 let mark='';
 const version=()=>mark||=(()=>{let h=7;const s=JSON.stringify([SHOUTS,NAMES,[1,4,8].map(n=>build(n).pl)]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
-const linked=()=>!!bridge().party;
-const post=text=>native('party',text),all=m=>post('all '+JSON.stringify(m)),to=(link,m)=>post(`to ${link} `+JSON.stringify(m));
+const linked=()=>meet.able;
+const all=m=>meet.all(m),to=(link,m)=>meet.to(link,m);
 const crabNo=id=>race.crew.find(q=>q.id===id),nameOf=q=>q?NAMES[q.name]:'Your friend';
 const real=(v,a,b)=>Number.isFinite(v)?clamp(v,a,b):a,whole=(v,n)=>Number.isInteger(v)&&v>=0&&v<n?v:0;
 const dress=w=>[w.shell,w.eyes,w.hat,w.trail];
@@ -25,54 +27,87 @@ function repaint(){
   const used=[];
   for(const q of race.crew){let i=q.own.shell;if(used.includes(paint(i)[0]))i=SHELLS.findIndex((_,k)=>!used.includes(paint(k)[0]));used.push(paint(i)[0]);q.wear={...q.own,shell:i}}
 }
-const newcomer=(id,name,wear,grown,wins)=>({...statue(),x:88,y:0,id,name:whole(name,NAMES.length),own:clothes(wear),wear:clothes(wear),grown:grown===true,wins:whole(wins,1e4),bench:false,link:0,log:[],raw:null,lag:null,quiet:0,f:0,still:false,ahead:false,bub:false,rave:false,mouth:false});
+const newcomer=(id,name,wear,wins)=>({...statue(),x:88,y:0,id,name:whole(name,NAMES.length),own:clothes(wear),wear:clothes(wear),wins:whole(wins,1e4),bench:false,link:0,pass:'',log:[],raw:null,lag:null,behind:BEHIND[0],jitter:0,quiet:0,f:0,still:false,ahead:false,bub:false,rave:false,mouth:false});
+// What this browser keeps until the tab is closed. After a reload the host gets the same code again, and a guest his old wins.
+const stash=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem('crabtower.'+k)||'';v?sessionStorage.setItem('crabtower.'+k,v):sessionStorage.removeItem('crabtower.'+k)}catch(e){}return''};
+const myPass=()=>{let s=stash('pass')||race.pass;if(!s)stash('pass',s=meet.dice(20));return race.pass=s};
+// A copy of this tab starts with the same memory, although somebody else is going to play there. So every page asks around in this
+// browser first, and forgets what it knows if the answer is that the first one is still open.
+try{
+  const hall=new BroadcastChannel('crabtower'),mine=stash('pass');
+  hall.onmessage=({data:[word,pass]})=>{if(!pass||pass!==stash('pass'))return;if(word==='who')hall.postMessage(['me',pass]);else if(pass===mine&&!race.state){stash('pass','');stash('host','')}};
+  if(mine)hall.postMessage(['who',mine]);
+}catch(e){}
 
 /* ---------- the waiting room ---------- */
 const TROUBLE={
-  denied:'Crab Tower may not look for friends.\nOpen Settings, then Privacy & Security, then Local Network, and switch Crab Tower on.',
-  wifi:'Switch Wi-Fi on to find your friends.',answer:'That race did not answer.\nPlease try again.',lost:'The connection was lost.',left:'{who} left, so the race is over.',empty:'Everybody has left.',
-  full:'That race is full.',version:'Your friend has another version of Crab Tower.\nUpdate the game on both devices.'};
+  nobody:'There is no game with this code.\nPlease check it with your friend.',answer:'That game did not answer.\nPlease try again.',lost:'The connection was lost.',left:'{who} left, so the game is over.',empty:'Everybody has left.',
+  full:'That game is full.',version:'Your friend has another version of Crab Tower.\nPlease reload the page, both of you.',
+  blocked:'Your networks keep the two of you apart.\nTry it on the same Wi-Fi, or switch one of you to another network.'};
+const spaced=code=>code.slice(0,3)+' '+code.slice(3);
 function enterLobby(){
   if(!(save.name>=0)){save.name=Math.floor(Math.random()*NAMES.length);store()}
-  if(race.state!=='room'){Object.assign(race,{state:'look',near:[]});post('look')}
-  lobby();
+  if(!race.state)race.state='look';lobby();
 }
 function quit(){
-  if(race.state){if(race.host)all(['bye']);post('close')}$('yell').hidden=true;
-  Object.assign(race,{state:'',host:false,me:0,crew:[],others:[],near:[],trouble:'',quote:'',on:false,done:false,menu:false,yell:null});
+  if(race.state==='room')all(['bye']);meet.close();address('');$('yell').hidden=true;
+  Object.assign(race,{state:'',host:false,me:0,crew:[],others:[],code:'',typed:'',link:0,trouble:'',quote:'',on:false,done:false,menu:false,yell:null});vigil();
 }
-// who is in the race, and whether every one of them has the grown-up jokes switched on
+// The code of the game stands in the address of the page as well, so the address is an invitation, and a reload leads back into the game.
+function address(code,key){if(acting)return;stash('host',key?code+' '+key:'');try{history.replaceState(null,'',location.pathname+(code?'?game='+code:''))}catch(e){}}
+// Somebody followed an invitation, or loaded the page again in the middle of a game.
+function invited(){
+  const code=/[?&]game=(\d{6})\b/.exec(location.search)?.[1];if(!code||!linked())return false;
+  const[mine,key]=stash('host').split(' ');sheet('race');mine===code&&key?openRoom({code,key}):join(code);return true;
+}
+// who is in the race
 function roll(){
   if(!race.on||race.done)repaint();
-  race.others=race.crew.filter(q=>q.id!==race.me&&!q.bench);race.grown=race.crew.every(q=>q.grown);
+  race.others=race.crew.filter(q=>q.id!==race.me&&!q.bench);
   if(race.yell&&!race.others.includes(race.yell.q)){race.yell=null;$('yell').hidden=true}
 }
-const card=()=>JSON.stringify({v:version(),n:''+race.crew[0].name,c:''+race.crew.length,w:dress(save.wear).join('.')});
-function openRoom(){
-  Object.assign(race,{state:'room',host:true,me:0,trouble:'',quote:'',crew:[newcomer(0,save.name,dress(save.wear),save.adult>0,0)]});roll();
-  post('open '+card());talk.next=5;lobby();
+function openRoom(old){
+  myPass();Object.assign(race,{state:'room',host:true,me:0,code:'',misses:0,trouble:'',quote:'',tally:new Map(),crew:[newcomer(0,save.name,dress(save.wear),0)]});roll();
+  meet.open(old);talk.next=5;lobby();
 }
-function join(id){
-  if(race.host)post('shut');
-  Object.assign(race,{state:'join',host:false,crew:[],others:[],trouble:'',quote:''});post('join '+id);lobby();
-  const knock=++race.knock;setTimeout(()=>{if(race.state==='join'&&race.knock===knock)lost('answer')},9000);
+// Knocks at the game with this code for up to a minute. again: we have been in there and lost the line.
+function join(code,again=false){
+  Object.assign(race,{state:'join',host:false,code,typed:code,past:'',again,link:0,nobody:false,misses:0,crew:[],others:[],trouble:'',quote:''});meet.join(code);lobby();
+  const n=++race.knock;setTimeout(()=>{if(race.state==='join'&&race.knock===n)lost(race.nobody?'nobody':again?'lost':'answer')},60000);
+}
+// A digit of a code: from the buttons, the keyboard or the clipboard. -1 takes the last one back.
+function dialled(d){
+  if(race.state!=='dial')return;
+  race.trouble='';race.typed=d<0?race.typed.slice(0,-1):(race.typed+d).slice(0,6);sfx.tap();race.typed.length>5&&d>=0?join(race.typed):lobby();
+}
+// Back from typing or knocking to the start of the page. Tells whether there was anything to go back from.
+function undial(to='look'){
+  if(race.state!=='dial'&&race.state!=='join')return false;
+  meet.close();address('');Object.assign(race,{state:to,trouble:'',quote:''});sfx.tap();lobby();return true;
 }
 // The host tells everybody who is in the room.
 function announce(){
-  roll();post('card '+card());
-  const list=race.crew.map(q=>[q.id,q.name,dress(q.own),q.grown,q.wins,q.bench]);
+  roll();const list=race.crew.map(q=>[q.id,q.name,dress(q.own),q.wins,q.bench]);
   for(const q of race.crew)if(q.link)to(q.link,['room',q.id,list,race.long,race.on&&!race.done]);
   lobby();
 }
-// The host is gone, or never answered: back to looking for a race. Only the celebration may be finished in peace.
+// The host is gone, or never answered. If only the line broke, it knocks again. The celebration may always be finished in peace.
 function lost(why){
-  const who=nameOf(race.crew[0]),{on,done}=race;if(done){post('close');Object.assign(race,{state:'',host:false});return results()}
-  quit();if(on)backToTitle();Object.assign(race,{trouble:why,who});if(view==='race')enterLobby();else sheet('race');
+  const who=nameOf(race.crew[0]),{on,done,code,state}=race;
+  if(done){meet.close();address('');Object.assign(race,{state:'',host:false,past:why==='lost'?code:''});return results()}
+  quit();if(on)backToTitle();if(view==='race')enterLobby();else sheet('race');
+  if(why==='lost'&&state==='room')return join(code,true);
+  Object.assign(race,{trouble:why,who});lobby();
 }
-// Somebody has left.
+// A line broke. In the middle of a race everybody waits a few seconds, because most of the time it is back at once.
 function gone(link){
-  if(!race.host){if(race.state==='join')lost('answer');else if(race.state==='room')lost('lost');return}
-  const q=race.crew.find(q=>q.link===link);if(!q)return;
+  if(race.host){const q=race.crew.find(q=>q.id&&q.link===link);if(!q)return;q.link=0;if(!race.on)farewell(q);return}
+  race.link=0;if(race.state==='join')return meet.join(race.code);if(race.state!=='room')return;if(!race.on)return lost('lost');
+  meet.join(race.code);const n=++race.knock;setTimeout(()=>{if(race.knock===n&&race.state==='room'&&!race.link)lost('lost')},60000);
+}
+// Somebody has left for good.
+function farewell(q){
+  if(!race.crew.includes(q))return;race.tally.set(q.pass,q.wins);if(q.link)meet.drop(q.link);
   race.crew=race.crew.filter(o=>o!==q);race.claims=race.claims.filter(c=>c[1]!==q.id);roll();
   const alone=race.on&&!race.done&&!race.others.length;if(alone){Object.assign(race,{on:false,menu:false});backToTitle()}else leaves(q);
   announce();if(race.done)results();if(alone||race.crew.length<2&&!race.on){race.trouble=race.crew.length<2?'empty':'';alone?sheet('race'):lobby()}
@@ -81,37 +116,72 @@ const leaves=q=>{if(race.on&&!race.done&&!q.bench)toast(nameOf(q)+' left')};
 // He says something in the waiting room, where there is no bubble, so his words go on the page.
 function brag(k){say(line(k));race.quote=talk.s;lobby()}
 function loiter(dt){if(race.state==='room'&&race.host&&race.crew.length<2&&(talk.next-=dt)<=0){talk.next=16;brag('alone')}}
-function lobby(){
-  if(view!=='race')return;
-  const room=race.state==='room',{host,crew}=race,alone=crew.length<2,lead=nameOf(crew[0]),make1=(tag,cls,...kids)=>{const e=document.createElement(tag);e.className=cls;e.append(...kids);return e};
-  const face=w=>{const c=canvas(30,28);c.getContext('2d').drawImage(portrait({...w,trail:0},''),0,0);c.setAttribute('aria-hidden','true');return c};
-  $('who').hidden=room||race.state==='join';$('mug').replaceChildren(face(save.wear));$('nick').textContent='You are\n'+NAMES[save.name];
-  $('crew').hidden=!room;$('crew').replaceChildren(...Array.from({length:CREW},(_,i)=>{const q=crew[i],b=document.createElement('b');b.textContent=q?q.id===race.me?'You':nameOf(q):'';return make1('div',q?'':'free',q?face(q.wear):'?',b)}));
-  $('laps').hidden=!(room&&host);$('laps').replaceChildren(...['Short race','Whole tower'].map((name,i)=>{const b=make1('button',race.long===!!i?'on':'',name);b.setAttribute('aria-pressed',race.long===!!i);b.onclick=()=>{sfx.tap();race.long=!!i;announce()};return b}));
-  const near=race.state==='look'||room&&host&&alone?race.near:[];
-  $('races').hidden=!near.length;$('races').replaceChildren(...near.map(o=>{
-    const full=o.count>=CREW,b=make1('button','',face(o.wear),make1('span','',`${NAMES[o.name]}'s race`),make1('i','',full?'Full':`${o.count} of ${CREW}`));b.disabled=full;b.onclick=()=>{sfx.tap();o.ok?join(o.id):(race.trouble='version',lobby())};return b}));
-  $('brag').textContent=race.trouble?TROUBLE[race.trouble].replace('{who}',race.who):race.quote?`"${race.quote}"`:'';$('brag').hidden=!$('brag').textContent;
-  $('news').textContent=race.state==='join'?'Knocking on the door...':race.state==='look'?near.length?'Tap a race to join it,\nor open your own.':'Looking for races nearby...\nEverybody needs their own iPhone or iPad, with Wi-Fi switched on.':
-    host?alone?`Waiting for friends.\nThey tap Friends and pick ${lead}.`:'Land on a friend who stands still and you bounce sky-high!':race.busy?"They're racing right now.\nYou are in the next one!":`Waiting for ${lead} to start.\nLand on a friend who stands still and you bounce sky-high!`;
-  $('open').hidden=!(race.state==='look'||room&&host);$('open').textContent=room?'Start':'Open a race';$('open').disabled=room&&alone;
+// A phone that falls asleep loses the line, so its screen stays on while friends are around.
+let lantern=null;
+async function vigil(){
+  if(race.state!=='room'&&race.state!=='join'){lantern?.release().catch(()=>{});lantern=null}
+  else if((!lantern||lantern.released)&&!document.hidden)try{lantern=await navigator.wakeLock?.request('screen')}catch(e){}
 }
+document.addEventListener('visibilitychange',vigil);
+// The invitation is a link into this very game. While the game is only on this computer nobody else could open it, so then it is the code.
+const online=()=>location.protocol==='https:',sheeted=()=>touch&&!!navigator.share;     // sheeted: a phone has its own sheet for sending things
+let copied=0;
+async function invite(){
+  const link=online()?`${location.origin+location.pathname}?game=${race.code}`:'',text=`Race me up the Crab Tower! For adults only. The code is ${spaced(race.code)}.`;
+  if(sheeted())try{return await navigator.share(link?{text,url:link}:{text})}catch(e){if(e.name==='AbortError')return}
+  const what=link||race.code;let ok=true;
+  try{await navigator.clipboard.writeText(what)}catch(e){const t=document.createElement('textarea');t.value=what;t.style.cssText='position:fixed;opacity:0;user-select:text';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(x){ok=false}t.remove()}
+  $('invite').textContent=ok?'Copied!':'Not copied';clearTimeout(copied);copied=setTimeout(()=>{copied=0;lobby()},1800);
+}
+const DIGITS=['1','2','3','4','5','6','7','8','9','Back','0','Delete'];
+$('digits').append(...DIGITS.map(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>k==='Back'?undial():dialled(k==='Delete'?-1:k);return b}));
+$('laps').append(...['Short race','Whole tower'].map((name,i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{sfx.tap();race.long=!!i;announce()};return b}));
+addEventListener('paste',e=>{if(view!=='race'||race.state!=='look'&&race.state!=='dial')return;const s=(e.clipboardData?.getData('text')||'').replace(/[\s-]/g,''),code=(/game=(\d{6})\b/.exec(s)||/(?:^|\D)(\d{6})(?!\d)/.exec(s))?.[1];if(code)join(code)});
+function lobby(){
+  vigil();if(view!=='race')return;
+  const{state,host,crew,code,misses}=race,room=state==='room',alone=crew.length<2,lead=nameOf(crew[0]),make1=(tag,cls,...kids)=>{const e=document.createElement(tag);e.className=cls;e.append(...kids);return e};
+  const face=w=>{const c=canvas(30,28);c.getContext('2d').drawImage(portrait({...w,trail:0},''),0,0);c.setAttribute('aria-hidden','true');return c};
+  $('who').hidden=state!=='look';$('mug').replaceChildren(face(save.wear));$('nick').textContent='You are\n'+NAMES[save.name];
+  $('ticket').hidden=!room;$('code').textContent=code?spaced(code):'... ...';$('code').setAttribute('aria-label','Code '+[...code].join(' '));$('invite').disabled=!code;if(!copied)$('invite').textContent=sheeted()?'Send it':online()?'Copy link':'Copy';
+  $('slots').hidden=state!=='dial'&&state!=='join';$('slots').replaceChildren(...Array.from({length:6},(_,i)=>make1('i',i===race.typed.length?'on':'',race.typed[i]||'')));$('slots').setAttribute('aria-label',race.typed?'Typed so far: '+[...race.typed].join(' '):'Nothing typed yet');
+  $('digits').hidden=state!=='dial';
+  $('crew').hidden=!room;$('crew').replaceChildren(...Array.from({length:CREW},(_,i)=>{const q=crew[i],b=document.createElement('b');b.textContent=q?q.id===race.me?'You':nameOf(q):'';return make1('div',q?'':'free',q?face(q.wear):'?',b)}));
+  $('laps').hidden=!(room&&host);[...$('laps').children].forEach((b,i)=>{b.className=race.long===!!i?'on':'';b.setAttribute('aria-pressed',race.long===!!i)});
+  $('brag').textContent=race.trouble?TROUBLE[race.trouble].replace('{who}',race.who):race.quote?`"${race.quote}"`:'';$('brag').hidden=!$('brag').textContent;
+  const dark=navigator.onLine===false?'No connection to the internet.\nI keep trying...':'The server that connects friends does not answer.\nI keep trying...';
+  $('news').textContent=state==='look'?'Race up to three friends to the lamp, wherever they are.\nEverybody plays on their own device.':state==='dial'?"Type in the code of your friend's game.":
+    state==='join'?misses>1?dark:race.nobody?race.again?'Your friend is away for a moment.\nI keep knocking...':'There is no game with this code right now.\nI keep knocking...':race.again?'The connection was lost.\nGetting you back in...':'Knocking on the door...':
+    host?alone?!code||misses>1?misses>1?dark:'Getting a code for you...':'Send your friends this code.\nThey tap Friends, then Enter a code.':'Land on a friend who stands still and you bounce sky-high!':
+    race.busy?"They're racing right now.\nYou are in the next one!":`Waiting for ${lead} to start.\nLand on a friend who stands still and you bounce sky-high!`;
+  $('moves').hidden=state==='dial'||room&&!host;$('open').hidden=!(state==='look'||room&&host);$('open').textContent=room?'Start':'New game';$('open').disabled=room&&alone;
+  $('other').hidden=state!=='look'&&state!=='join';$('other').textContent=state==='join'?'Change the code':'Enter a code';
+}
+// the button beside it: from the start to typing, and from knocking back to typing
+function other(){sfx.tap();if(race.state==='look'){Object.assign(race,{state:'dial',typed:'',trouble:''});lobby()}else undial('dial')}
 
 /* ---------- messages ---------- */
-// from the app: what it found nearby, who came and went, and what they sent
-function party(news){
-  const{k,id}=news;
-  if(k==='near'){race.near=news.list.map(({id,card:c})=>({id:String(id),ok:c.v===version(),name:whole(+c.n,NAMES.length),count:whole(+c.c,CREW+1),wear:clothes(String(c.w).split('.').map(Number))}));lobby()}
-  else if(k==='look'){if(news.ok?race.trouble==='denied'||race.trouble==='wifi':!race.trouble){race.trouble=news.ok?'':news.denied?'denied':'wifi';lobby()}}
-  else if(k==='up'){if(race.state==='join')all(['hi',version(),save.name,dress(save.wear),save.adult>0])}
+// from meet.js: how the call is going, who came and went, and what they sent
+function party({k,id,m,code,key,misses}){
+  if(k==='got')race.host?fromGuest(m,id):fromHost(m);
+  else if(k==='up'){
+    if(race.host)setTimeout(()=>{if(race.host&&!race.crew.some(q=>q.link===id))meet.drop(id)},10000);          // whoever does not say hello has no business here
+    else{race.link=id;race.nobody=false;all(['hi',version(),save.name,dress(save.wear),myPass(),race.on&&!race.done])}
+  }
   else if(k==='down')gone(id);
-  else if(k==='got')for(const text of news.texts){let m;try{m=JSON.parse(text)}catch(e){continue}if(Array.isArray(m))race.host?fromGuest(m,id):fromHost(m)}
+  else if(k==='code'){race.code=code;address(code,key);lobby()}
+  else if(k==='line'){race.misses=misses;lobby()}
+  else if(k==='nobody'){race.nobody=true;lobby()}
+  else if(k==='blocked'&&race.state==='join')lost('blocked');
 }
 function fromGuest([k,...m],link){
-  let q=race.crew.find(q=>q.link===link);
+  let q=race.crew.find(q=>q.id&&q.link===link);
   if(k==='hi'){
-    if(q)return;const why=m[0]!==version()?'version':race.crew.length>=CREW?'full':'';if(why)return to(link,['no',why]);
-    q=newcomer([1,2,3].find(i=>!crabNo(i)),m[1],m[2],m[3],0);q.link=link;while(race.crew.some(o=>o.name===q.name))q.name=(q.name+1)%NAMES.length;       // no two crabs with one name
+    if(q)return;const[mark,name,wear,word,racing]=m,pass=typeof word==='string'&&word.length>15?word.slice(0,40):'',old=pass&&race.crew.find(q=>q.id&&q.pass===pass),busy=race.on&&!race.done;
+    if(old&&(!busy||racing===true)){                                                          // a friend whose line broke is back
+      if(old.link)meet.drop(old.link);old.link=link;old.quiet=0;if(race.done)to(link,['end',race.order,race.crew.map(q=>[q.id,q.wins])]);return announce();
+    }
+    if(old)farewell(old);const why=mark!==version()?'version':race.crew.length>=CREW?'full':'';if(why){to(link,['no',why]);return meet.drop(link)}
+    q=newcomer([1,2,3].find(i=>!crabNo(i)),name,wear,race.tally.get(pass)||0);q.link=link;q.pass=pass;while(race.crew.some(o=>o.name===q.name))q.name=(q.name+1)%NAMES.length;       // no two crabs with one name
     q.bench=race.on&&!race.done;race.crew.push(q);race.trouble='';announce();sfx.flag();buzz('success');if(!race.on)brag('joined');if(race.done)results();return;
   }
   if(!q)return;q.quiet=0;
@@ -120,15 +190,17 @@ function fromGuest([k,...m],link){
   else if(k==='say'){const i=whole(m[0],SHOUTS.length);for(const o of race.crew)if(o.link&&o!==q)to(o.link,['say',q.id,i]);yell(q,i)}
   else if(k==='ice'){if(race.on)G.frost=8}
   else if(k==='top')claim(q.id,m[0]);
-  else if(k==='clean'){q.grown=false;announce()}
+  else if(k==='bye')farewell(q);
 }
 function fromHost([k,...m]){
   race.quiet=0;
   if(k==='room'){
     const first=race.state==='join',[me,list,long,busy]=m;if(!Array.isArray(list)||!first&&race.state!=='room')return;
-    const were=race.crew,crew=list.slice(0,CREW).filter(Array.isArray).map(([id,name,wear,grown,wins,bench])=>Object.assign(crabNo(id)||newcomer(whole(id,CREW),name,wear,grown,wins),{name:whole(name,NAMES.length),grown:grown===true,wins:whole(wins,1e4),bench:bench===true}));
-    Object.assign(race,{state:'room',me:whole(me,CREW),crew,long:long===true,busy:busy===true});roll();lobby();were.filter(q=>!crew.includes(q)).forEach(leaves);if(first){sfx.flag();brag('joined')}
-    if(race.on&&race.done)results();
+    const were=race.crew,crew=list.slice(0,CREW).filter(Array.isArray).map(([id,name,wear,wins,bench])=>Object.assign(crabNo(id)||newcomer(whole(id,CREW),name,wear,wins),{name:whole(name,NAMES.length),wins:whole(wins,1e4),bench:bench===true}));
+    Object.assign(race,{state:'room',me:whole(me,CREW),crew,long:long===true,busy:busy===true});roll();were.filter(q=>!crew.includes(q)).forEach(leaves);
+    if(first){address(race.code);sfx.flag();brag('joined')}
+    if(race.on&&!race.done&&(!race.busy||crabNo(race.me)?.bench)){Object.assign(race,{on:false,menu:false});backToTitle();sheet('race')}      // the race ended while our line was broken
+    lobby();if(race.on&&race.done)results();
   }else if(k==='bye')lost('left');
   else if(k==='no')lost(m[0]==='full'||m[0]==='version'?m[0]:'answer');
   else if(race.state!=='room')return;
@@ -142,12 +214,10 @@ function fromHost([k,...m]){
   else if(k==='say'){const q=crabNo(m[0]);if(q)yell(q,m[1])}
   else if(k==='end'){const ids=Array.isArray(m[0])?m[0].filter((id,i)=>crabNo(id)&&m[0].indexOf(id)===i):[];if(!race.done&&ids.length)finale(ids,Array.isArray(m[1])?m[1]:[])}
 }
-// A child has just been recognised on this device: from now on every crab in the room minds its language.
-function mindYourLanguage(){const q=crabNo(race.me);if(!q?.grown)return;q.grown=false;race.host?announce():(roll(),all(['clean']))}
 
 /* ---------- the race ---------- */
 function startRace(){
-  if(!race.host||race.crew.length<2)return;
+  if(!race.host)return;for(const q of race.crew.slice(1))if(!q.link)farewell(q);if(race.crew.length<2)return;
   let n;do n=1+Math.floor(Math.random()*LAYOUTS);while(n===race.n);
   for(const q of race.crew)q.bench=false;race.on=false;announce();
   const go=[n,race.long?0:2,race.crew.map(q=>[Math.random(),q.id]).sort((a,b)=>a[0]-b[0]).map(q=>q[1])];all(['go',...go]);setOff(...go);
@@ -159,7 +229,7 @@ function setOff(n,cp,order){
   Object.assign(G,{t:T0,open:[],goal:0,beat:false,far:{n:0,m:0},tw:{},wait:0,soup:y+(cp?170:60)});Object.assign(level.boss,{st:'gone',hp:0,fy:999});
   for(const q of race.crew)q.bench=!order.includes(q.id);roll();
   Object.assign(race,{on:true,done:false,menu:false,busy:false,n,count:READY,tick:0,quiet:0,soup:G.soup,frost:0,claims:[],verdict:0,claimed:false,winner:-1,place:1,last:level.pl.find(l=>l.y===y),yell:null});$('yell').hidden=true;
-  order.forEach((id,i)=>{const q=id===race.me?p:crabNo(id);Object.assign(q,{x:88+(i-(order.length-1)/2)*26,y,on:race.last});if(q!==p)Object.assign(q,{vx:0,vy:0,dead:0,inv:0,log:[],raw:null,lag:null,quiet:0,f:1,ahead:false,still:false,rig:newRig(),trace:[]})});
+  order.forEach((id,i)=>{const q=id===race.me?p:crabNo(id);Object.assign(q,{x:88+(i-(order.length-1)/2)*26,y,on:race.last});if(q!==p)Object.assign(q,{vx:0,vy:0,dead:0,inv:0,log:[],raw:null,lag:null,behind:BEHIND[0],jitter:0,quiet:0,f:1,ahead:false,still:false,rig:newRig(),trace:[]})});
   ui('play');G.cam=camGoal();toast('Get ready');say(line('ready'));talk.next=5;
 }
 // What the others need to know about this crab, 20 times a second. The last number is the ledge he stands on.
@@ -176,11 +246,12 @@ function hear(q,m){
   if(end&&t<=end.t){if(t>end.t-.5)return;q.log.length=0}                                      // late or repeated news, unless his clock was put back
   q.log.push({t,x,y,vx,vy,f,l});if(q.log.length>14)q.log.shift();
   const lag=G.t-t;q.lag=q.lag===null||lag<q.lag||lag>q.lag+1?lag:q.lag+(lag-q.lag)*.03;        // how long his fastest messages take
+  q.jitter=Math.max(lag-q.lag,q.jitter*.985);q.behind+=(clamp(q.jitter+.07,...BEHIND)-q.behind)*.04;        // and how much longer the slow ones
 }
 // Moves a friend's crab along what he reported, a moment behind, and lets the springs do the rest.
 function follow(q,dt){
   const log=q.log,r=q.rig;pose(q,dt);for(const e of q.trace)e.l-=dt;prune(q.trace);if(!log.length)return;
-  const T=G.t-q.lag-BEHIND;let i=log.length-1;while(i>0&&log[i].t>T)i--;
+  const T=G.t-q.lag-q.behind;let i=log.length-1;while(i>0&&log[i].t>T)i--;
   const a=log[i],b=log[i+1],{f}=a,was=q.f,l=level.pl[a.l];let x=a.x,y=a.y;
   if(b&&T>a.t){if(Math.abs(b.y-a.y)<70){const u=(T-a.t)/(b.t-a.t);x=lerp(x,b.x,u);y=lerp(y,b.y,u)}}
   else if(!b&&!(f&DEAD)){const e=clamp(T-a.t,0,.15);x=clamp(x+a.vx*e,L0+8,R0-8);if(!(f&ON))y+=a.vy*e}
@@ -208,7 +279,8 @@ function together(dt){
   if(race.host)preside(dt);
   else{
     G.soup+=(race.soup-G.soup)*Math.min(1,dt*9);G.frost=race.frost;
-    if((race.quiet+=dt)>12)return lost('lost');hint(race.quiet>2.5?`Waiting for ${nameOf(race.crew[0])}...`:'');
+    if((race.quiet+=dt)>12)return lost('lost');if(race.quiet>3.5&&race.link)gone(race.link);      // in a race there is news 20 times a second, so this line is dead: he calls again
+    hint(race.quiet>2.5?`Waiting for ${nameOf(race.crew[0])}...`:'');
   }
   let place=1;const y=p.dead?p.gy:p.y,early=G.t<T0+READY+3;
   for(const q of race.others){
@@ -219,7 +291,7 @@ function together(dt){
 }
 // Only the host does this. The soup chases the lowest crab, so nobody is left far behind, and friends who fell silent are let go.
 function preside(dt){
-  for(const q of[...race.others])if((q.quiet+=dt)>10){post('drop '+q.link);gone(q.link);if(!race.on)return}
+  for(const q of[...race.others])if((q.quiet+=dt)>10){farewell(q);if(!race.on)return}
   if(race.verdict>0&&(race.verdict-=dt)<=0)return decide();
   if(G.frost>0){G.frost-=dt;return}
   if(G.t<T0+READY+3)return;
@@ -245,7 +317,7 @@ function comeBack(){
   Object.assign(p,{dead:0,cap:null,wet:false,x:l.x+l.w/2,y:l.y-24,vx:0,vy:0,on:null,inv:2.5,bub:true,boost:false,lock:0,buf:0,coy:0,drop:0,grip:0,used:[false,false]});G.hearts=HP;sfx.power();quip('back',1,true);
 }
 function touchLamp(){if(race.claimed)return;race.claimed=true;race.host?claim(0,G.t):all(['top',Math.round(G.t*1000)/1000])}
-function claim(id,t){if(!race.on||race.done)return;race.claims.push([real(t,G.t-1,G.t+1),id]);if(!race.verdict)race.verdict=.2}      // a moment for a photo finish
+function claim(id,t){if(!race.on||race.done)return;race.claims.push([real(t,G.t-1,G.t+1),id]);if(!race.verdict)race.verdict=.35}      // a moment for a photo finish
 function decide(){
   race.verdict=0;const first=race.claims.sort((a,b)=>a[0]-b[0])[0];if(!first)return;
   const high=q=>q.id===race.me?p.y:q.y,order=[first[1],...race.crew.filter(q=>!q.bench&&q.id!==first[1]).sort((a,b)=>high(a)-high(b)).map(q=>q.id)];
@@ -265,25 +337,28 @@ function finale(order,wins){
 function results(){
   const order=race.order.map(crabNo).filter(Boolean),e=$('list');e.hidden=false;e.className='tops';
   e.innerHTML=order.map((q,i)=>`<li${q.id===race.me?' class="me"':''}><b>${i+1}</b><span>${q.id===race.me?'You':nameOf(q)}</span><i>${q.wins} ${q.wins===1?'win':'wins'}</i></li>`).join('');
-  const wait=race.state==='room'&&!race.host;$('again').textContent=wait?`Waiting for ${nameOf(race.crew[0])}`:race.crew.length>1&&race.host?'Next race':'Find friends';$('again').disabled=wait;$('home').textContent='Leave';
+  const wait=race.state==='room'&&!race.host;$('again').textContent=wait?`Waiting for ${nameOf(race.crew[0])}`:race.crew.length>1&&race.host?'Next race':race.past?'Back to the game':'Find friends';$('again').disabled=wait;$('home').textContent='Leave';
 }
 // the button under the result
-function another(){if(race.host&&race.crew.length>1)return startRace();const stay=race.host;if(stay){Object.assign(race,{on:false,done:false});backToTitle()}else home();sheet('race')}
+function another(){
+  if(race.host&&race.crew.length>1)return startRace();
+  const{host,past}=race;if(host){Object.assign(race,{on:false,done:false});backToTitle()}else home();sheet('race');if(past)join(past,true);
+}
 // A race waits for nobody, so this is a menu and not a pause.
 function raceMenu(on){
   if(race.done||G.mode!=='play')return;race.menu=on;K.l=K.r=K.j=K.d=false;lit();
-  if(on){panel('Race','The others keep climbing!','','Keep racing');$('home').textContent='Leave race';focusLater('again')}$('end').hidden=!on;$('pad').hidden=on||!touch;
+  if(on){panel('Race','The others keep climbing!',`Code ${spaced(race.code)}`,'Keep racing');$('home').textContent='Leave race';focusLater('again')}$('end').hidden=!on;$('pad').hidden=on||!touch;
 }
 
 /* ---------- on screen ---------- */
 let roofline=100;                            // where the row with place and hearts ends
 // Every line he can say has a number, and only the number travels.
-const SHOUTS=Object.values(LINES).flatMap(l=>l.flatMap((list,grown)=>list.map(t=>[t,grown])));
-function shout(text){const i=SHOUTS.findIndex(s=>s[0]===text);if(i>=0)all(race.host?['say',0,i]:['say',i])}
+const SHOUTS=Object.values(LINES).flat();
+function shout(text){const i=SHOUTS.indexOf(text);if(i>=0)all(race.host?['say',0,i]:['say',i])}
 function yell(q,i){
-  const s=SHOUTS[whole(i,SHOUTS.length)];if(!race.on||race.done||s[1]&&!race.grown)return;
-  const b=document.createElement('b');b.textContent=nameOf(q)+':';b.style.color=tint(q);$('yell').replaceChildren(b,' '+s[0]);
-  race.yell={q,t:1.4+s[0].length*.05,end:0,late:G.t+4};talk.next=Math.max(talk.next,3);
+  const s=SHOUTS[whole(i,SHOUTS.length)];if(!race.on||race.done)return;
+  const b=document.createElement('b');b.textContent=nameOf(q)+':';b.style.color=tint(q);$('yell').replaceChildren(b,' '+s);
+  race.yell={q,t:1.4+s.length*.05,end:0,late:G.t+4};talk.next=Math.max(talk.next,3);
 }
 function taunting(dt){
   if(race.count>0||race.menu||race.quiet>2.5||talk.quiet>0||p.dead||G.rave>0||(talk.next-=dt)>0)return;

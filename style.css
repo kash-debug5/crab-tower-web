@@ -97,8 +97,14 @@ button:disabled{background:#d8c9ae!important;color:var(--soft)!important;box-sha
 /* the waiting room */
 #who{display:flex;align-items:center;gap:14px;margin:0 4px 4px;text-align:left}#who p{flex:1;margin:0}#v-race canvas{position:static;width:60px;height:56px}#dub{padding:0 12px}
 #crew{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:4px 4px 18px}#crew div{display:flex;align-items:center;gap:1px;height:64px;background:#f6e3bd;box-shadow:0 0 0 4px var(--ink);text-align:left}#crew b{font-weight:400;white-space:nowrap}
-#crew .free{justify-content:center;background:#d8c9ae;color:var(--soft);font-size:30px}#brag{color:var(--red)}#news{min-height:3.75em}
-#races{display:grid;gap:16px;margin:14px 4px 18px}#races button{display:flex;align-items:center;gap:8px;min-height:64px;padding:0 14px 0 4px;text-align:left}#races i{margin-left:auto;font-style:normal;color:var(--red);white-space:nowrap}#open{margin:8px 4px 4px}
+#crew .free{justify-content:center;background:#d8c9ae;color:var(--soft);font-size:30px}#brag{color:var(--red)}#news{min-height:2.5em}
+/* the code of a game with friends, and where one is typed in */
+#ticket{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 4px 18px;padding:12px 16px 12px 14px;background:var(--teal);box-shadow:0 0 0 4px var(--ink);text-align:left}#sheet #ticket p{margin:0;color:#fff;line-height:1}
+#ticket p{white-space:nowrap}#code{display:block;margin-top:6px;font-size:40px;font-weight:400;color:#ffe07a;text-shadow:var(--line);white-space:nowrap;user-select:all;-webkit-user-select:all}#invite{min-width:104px;padding:0 10px}
+#slots{display:flex;justify-content:center;gap:10px;margin:10px 4px 0}#slots i{flex:0 1 44px;height:52px;display:grid;place-items:center;font-size:30px;font-style:normal;line-height:1;background:#fff;box-shadow:0 0 0 4px var(--ink)}#slots .on{background:#ffe07a}#slots i:nth-child(4){margin-left:10px}
+#digits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 4px 4px}#digits button{min-height:50px;padding:0;font-size:30px}#digits button:nth-child(10),#digits button:nth-child(12){font-size:20px}
+/* these buttons stay in view when the page is longer than the screen */
+#moves{position:sticky;bottom:-16px;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:0 -14px -16px;padding:12px 18px 20px;background:var(--shell)}#moves[hidden]{display:none}
 #rows{display:grid;gap:16px;padding:4px}#rows button{display:flex;justify-content:space-between;align-items:center;min-height:52px}#rows b{flex:none}#rows .on b{color:var(--red)}
 #policy{text-align:left}#policy h3{margin:18px 0 0;font-size:20px;line-height:1.25;font-weight:400;color:var(--red)}#policy h3:first-child{margin-top:0}#sheet #policy p{margin:2px 0 0;text-wrap:wrap}#erase{width:calc(100% - 8px);margin:22px 4px 4px}#sure .row{margin:18px 0 6px}
 #answers{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:12px 4px 6px}
@@ -124,11 +130,11 @@ button:disabled{background:#d8c9ae!important;color:var(--soft)!important;box-sha
   #hud{font-size:30px;padding-left:28px;padding-right:28px}#hud canvas{height:33px}#hud button{width:56px;height:56px}#hud svg{width:33px;height:33px}
   #toast{font-size:60px}button.go{min-height:64px;padding:0 32px}#note{font-size:40px}#hint,#say,#yell,#title,#title button,#sheet p,#sheet button,.goals,#policy h3{font-size:30px}#coin{font-size:40px}
   :root{--k:6}#say,#say.low,#yell,#hint{max-width:640px}#rv{left:28px;top:calc(max(14px,calc(var(--st) + 4px)) + 112px);font-size:30px}
-  #menu{gap:22px}#menu button{max-width:150px;height:96px}#v-race canvas{width:90px;height:84px}#crew div,#races button{height:96px}#crew{font-size:30px}#crew .free{font-size:40px}.ic{width:calc(var(--w)*3px);height:calc(var(--h)*3px)}#menu .ic{margin-top:calc((11 - var(--h))*3px)}#bar .grown::after{font-size:30px}#bar button{width:56px;height:56px}#bar svg{width:33px;height:33px}
-  #sheet{width:620px;padding:0 26px 28px}#sheet header{margin:0 -26px 2px;padding:22px 26px 12px}#sheet h2{font-size:40px}#doll{width:560px;height:256px}#rack{min-height:296px}#rack button{height:88px}#rack canvas{width:90px;height:84px}#rack i{font-size:20px}.tabs button{min-height:56px}
+  #menu{gap:22px}#menu button{max-width:150px;height:96px}#v-race canvas{width:90px;height:84px}#crew div{height:96px}#code{font-size:60px}#slots i{flex-basis:64px;height:76px;font-size:40px}#sheet #digits button{min-height:72px;font-size:40px}#sheet #digits button:nth-child(10),#sheet #digits button:nth-child(12){font-size:30px}#crew{font-size:30px}#crew .free{font-size:40px}.ic{width:calc(var(--w)*3px);height:calc(var(--h)*3px)}#menu .ic{margin-top:calc((11 - var(--h))*3px)}#bar .grown::after{font-size:30px}#bar button{width:56px;height:56px}#bar svg{width:33px;height:33px}
+  #sheet{width:620px;padding:0 26px 28px}#moves{bottom:-28px;margin:0 -26px -28px;padding:18px 26px 30px}#ticket{padding:16px 24px}#invite{min-width:170px}#sheet header{margin:0 -26px 2px;padding:22px 26px 12px}#sheet h2{font-size:40px}#doll{width:560px;height:256px}#rack{min-height:296px}#rack button{height:88px}#rack canvas{width:90px;height:84px}#rack i{font-size:20px}.tabs button{min-height:56px}
 }
 /* a wide window on the Mac or an iPad: a smaller logo leaves room for the crab and what he says */
-@media(min-width:640px) and (min-height:640px) and (max-height:900px){:root{--k:3}}
+@media(min-width:640px) and (min-height:640px) and (max-height:900px){:root{--k:3}#v-race canvas{width:60px;height:56px}#crew div{height:70px;gap:8px;padding-left:8px}#crew{margin-bottom:16px}#ticket{padding:12px 24px;margin-bottom:16px}#code{font-size:40px}#moves{padding-top:14px}}
 @media(max-height:760px){:root{--k:3}#title{gap:10px}}
 /* a wide and low window: the top bar moves into the corners, so the button stays clear of the crab */
 @media(max-height:760px) and (min-aspect-ratio:1/1){#bar{position:absolute;left:calc(18px + var(--sl));right:calc(18px + var(--sr));top:max(14px,calc(var(--st) + 4px))}#logo{margin-top:0}}
@@ -137,14 +143,16 @@ button:disabled{background:#d8c9ae!important;color:var(--soft)!important;box-sha
   #end{width:640px;padding-top:24px}#end h2{font-size:40px;text-shadow:0 4px 0 var(--ink)}#sheet{padding-bottom:18px}
   #doll{width:280px;height:128px}#rack{min-height:216px}#rack button{height:64px}#rack canvas{width:60px;height:56px}
 }
-@media(max-height:560px){:root{--k:2}.board{--top:max(12px,calc(var(--st) + 10px));padding:12px 18px 14px}#end .row{padding-bottom:18px}.board p{margin:8px 0 12px}h1,h2{font-size:30px}}
+@media(max-height:680px){#ticket{padding-top:9px;padding-bottom:9px;margin-bottom:14px}#crew{gap:10px;margin-bottom:14px}#crew div{height:54px}}
+@media(max-height:560px){#digits{gap:12px}#digits button{min-height:44px}#slots i{height:44px}#v-race #news{min-height:0}:root{--k:2}.board{--top:max(12px,calc(var(--st) + 10px));padding:12px 18px 14px}#end .row{padding-bottom:18px}.board p{margin:8px 0 12px}h1,h2{font-size:30px}}
 /* three buttons in a row on the title */
 @media(max-width:399px){#title .row{gap:12px}#title .row button{padding:0 10px}#title .row .go{padding:0 16px}}
 /* tips keep to two lines, so they never cover the crab */
 @media(max-width:374px){#hint{max-width:calc(100% - 20px)}}
-@media(max-width:353px){#hint,.tabs button,#fts{font-size:15px}}
+@media(max-width:380px){#ticket{gap:8px;padding-left:10px;padding-right:12px}#invite{min-width:0;padding:0 8px}#crew b{font-size:15px}}
+@media(max-width:353px){#code{font-size:30px}#v-race canvas{width:30px;height:28px}#invite{font-size:15px}#slots{gap:8px}#slots i:nth-child(4){margin-left:6px}#hint,.tabs button,#fts{font-size:15px}}
 /* the narrow outside of a folding phone */
-@media(max-width:300px){.tops,.goals,.tabs,#say.low,#purse{font-size:15px}.tabs{gap:8px}#fts canvas{width:32px;height:32px}#sheet h2{font-size:20px;text-shadow:0 2px 0 var(--ink)}}
+@media(max-width:300px){#code{font-size:20px}#digits button:nth-child(10),#digits button:nth-child(12){font-size:15px}.tops,.goals,.tabs,#say.low,#purse{font-size:15px}.tabs{gap:8px}#fts canvas{width:32px;height:32px}#sheet h2{font-size:20px;text-shadow:0 2px 0 var(--ink)}}
 /* a small iPhone with zoomed display, or a narrow window on an iPad */
 @media(max-width:374px){
   #title .row button{font-size:15px}

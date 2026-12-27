@@ -11,7 +11,7 @@ try{
   if(!was.v){was.wear={hat:[0,2,3,5,7,9][was.hat]||0};if(was.tops?.length)was.seen=9;delete was.best;delete was.hat;delete was.v}   // saves from before the wardrobe
   for(const k in was)save[k]=was[k]&&typeof was[k]==='object'&&!Array.isArray(was[k])&&save[k]?{...save[k],...was[k]}:was[k];
 }catch(e){}
-if(save.adult===1)save.adult=0;           // adult jokes switch themselves off when the game is closed, unless a grown-up chose to keep them on
+if(save.adult===1)save.adult=0;           // 2: this device need not be asked for the player's age again. 1 comes from older versions and means nothing now
 if(save.run&&!save.run.id)Object.assign(save.run,{n:1,score:0,shells:[],topm:save.run.cp*ZH/10,id:1});
 const store=()=>{if(acting)return;const s=JSON.stringify(save);if(bridge().save)return native('save',s);try{localStorage.setItem(KEY,s)}catch(e){}};
 const K={l:false,r:false,j:false,d:false};

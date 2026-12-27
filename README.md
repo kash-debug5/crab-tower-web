@@ -1,7 +1,7 @@
 # Crab Tower for the web
 
-A small red crab climbs a very tall tower while the soup below him rises, and he never stops talking. This is the browser
-version of the iPhone and iPad game. It runs on phones, tablets and computers.
+**For adults only.** A small red crab climbs a very tall tower while the soup below him rises. He swears, he tells filthy jokes,
+and he never stops talking. It runs in the browser of phones, tablets and computers.
 
 ![Crab Tower on a computer and on a phone](docs/screens.png)
 
@@ -18,6 +18,22 @@ python3 -m http.server 8440
 Then open `http://localhost:8440` on the computer. On a phone in the same Wi-Fi, open `http://` followed by the address of the
 computer and `:8440`, for example `http://192.168.1.20:8440`.
 
+## Play with friends
+
+Up to four crabs race to the lamp, everybody on their own device.
+
+1. One of you taps **Friends**, then **New game**, and gets a code of six digits. Every game has its own.
+2. The others tap **Friends**, then **Enter a code**. Once the game is online, the button beside the code sends a link that
+   leads straight into the game.
+3. Whoever opened the game taps **Start**.
+
+Whoever loses the connection gets back in by themselves, and so does whoever reloads the page. A friend who stands still is a
+trampoline.
+
+The devices need the internet to find each other. From then on they talk directly to each other, and a few company, school and
+mobile networks do not allow that. The game says so when it happens. Being on the same Wi-Fi nearly always works, and switching
+one of you to another network often does.
+
 ## Keys
 
 | Key | What it does |
@@ -31,37 +47,52 @@ computer and `:8440`, for example `http://192.168.1.20:8440`.
 | Space or Return | Start, and play again |
 
 On keyboards with another layout, the keys in the same places work. On phones and tablets there are buttons on the screen, held
-upright like the app. Game controllers work as well.
+upright. Game controllers work as well.
 
-## What is different from the app
+## Good to know
 
-- Races against friends and the world leaderboard need the app. Your ghost, the daily tower, outfits, goals, achievements and
-  your own best scores are all here.
+- **Adults only.** Before the first joke the game asks for the player's age and for a sum. A wrong answer locks it for a minute.
+  The check comes back whenever the page is opened again, unless the player switches it off for their own device.
 - Progress is kept in the browser, separately on every device. Clearing the browser's data clears it too.
-- The jokes are clean. Adult jokes stay off until a grown-up turns them on in the settings, as in the app.
-- No ads, no tracking, no cookies, and nothing is loaded from other websites.
+- No ads, no tracking and no cookies. The game contacts other servers only to connect friends: the free server of
+  [PeerJS](https://peerjs.com) and one of Cloudflare. The privacy page in the settings says what they see.
 
 ## Put it online
 
-Any web host for plain files will do. There is nothing to build: upload the folder as it is. Over `https` the game can also be
-installed from the browser, and it then starts without internet.
+Any web host for plain files will do: upload the folder as it is. Over `https` the game can also be installed from the browser,
+and it then starts without internet. Read the rules of your host first, because not every host allows games for adults.
+
+The server of PeerJS is free and comes without a promise. If you would rather have your own, `npx peer --port 9000` starts one.
+Write its address at the top of `js/meet.js`.
 
 ## What is where
 
 | Folder or file | What it holds |
 |---|---|
-| `index.html`, `sw.js`, `style.css`, `font.css`, `logo.png`, `js`, `voice` | The game. Made by `tools/sync.mjs`, so change it in the app project. |
-| `web` | What only the web version has: loading screen, voice, key guide, full screen, installing. |
-| `icons`, `manifest.webmanifest` | The icon, and what a browser needs to install the game. |
-| `tools/sync.mjs` | Brings this folder up to date with the app project. |
+| `js` | The game. `jokes.js` holds everything he says, `meet.js` connects friends, `race.js` runs the races, `privacy.js` holds the privacy page. |
+| `web` | What belongs to the browser: loading screen, age check, voice, key guide, full screen, installing. |
+| `voice` | His recordings, one for every line. |
+| `index.html`, `style.css`, `font.css`, `logo.png`, `icons`, `manifest.webmanifest` | The page and its looks. |
+| `sw.js` | Keeps the game in the browser. Made by `tools/build.mjs`. |
+| `tools` | `build.mjs` prepares a new version, `playtest.mjs` tests it, `record-voice` makes new recordings. |
 
-## Update it
+## Change it
 
-The game itself is made in the app project. When something changes there, run this here:
+Everything he says is in `js/jokes.js`, one line to a row. New lines appear at once, without a voice until you
+[record them](tools/record-voice/README.md).
+
+After every change, run this before you put the game online:
 
 ```bash
-node tools/sync.mjs ../CrabTower/CrabTower/Game
+node tools/build.mjs
 ```
 
-It copies the game, builds the page around it and gives the files new version marks, so every browser gets the new version at
-the next visit.
+It gives the files new version marks, so every browser gets the new version at the next visit. Two friends can only race each
+other with the same version. The game tells them to reload if theirs differ.
+
+To test races, the age check and the pages on many screen sizes, run this. It needs Node 22 or later and Google Chrome, and takes
+about four minutes:
+
+```bash
+node tools/playtest.mjs
+```
