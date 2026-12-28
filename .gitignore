@@ -4,3 +4,4 @@ __pycache__/
 tools/record-voice/.venv/
 tools/record-voice/models/
 itch/
+/poki/

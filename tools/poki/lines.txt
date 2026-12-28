@@ -1,0 +1,231 @@
+# What he says on Poki, where children of every age play. One line to a row, under the moment it belongs to.
+# Every line has to stand in js/jokes.js word for word, because that is how it finds its recording. tools/poki.mjs checks that.
+# Left out: swearing, anything suggestive, alcohol, smoking, gambling, toilet talk, cruelty, and real people and brands.
+# A moment without any line passes in silence.
+
+## joke
+My nan left me her recipe book. I'm in chapter four.
+My landlord put the rent up because of the sea view. It's a damp patch!
+Influencers cry on camera. I cry in the freezer aisle, like a professional.
+My parrot moved out. He said the language was getting to him.
+They've made a smart toilet. It talks to you. Mine's asked for a transfer.
+Fun fact. A wombat does square poos. With corners! Think about that next time you complain.
+Fun fact. Honey is bee sick. And you put it in your tea, you animal.
+Billionaires say they're self-made. So is mould.
+Your star sign isn't a personality. Neither is oat milk.
+The gym is just a nightclub for people who can't dance.
+Babies on planes only scream what we're all thinking.
+HR isn't your friend. HR is a lobster pot with a biscuit in it.
+I went on a silent retreat. They asked me to leave. Loudly.
+Hear me out. If nobody sees you eat it, it's not a real kebab.
+
+## confess
+Confession: I said I'd been for a run. I'd been for a kebab. I did run, though. They were closing.
+Confession: I've got a secret tattoo. It's the wifi password. It's a nightmare when guests come round.
+Confession: I proposed in a seafood restaurant. I've never seen so many relatives.
+Confession: I put people person on my CV. I'm barely a crab person.
+Confession: I got thrown out of a buffet for emotional reasons. I was hugging the lobsters.
+Confession: I've got a burner phone. It's for ordering a second dinner.
+Confession: I hid from the landlord in a wardrobe. So had he. We don't talk about it.
+Confession: I was vegan for nine minutes. I've never felt so superior.
+Confession: I told HR everything. Now I'm self-employed.
+Confession: I cried at a wedding. It was mine. It was when the bill came.
+Confession: I named my worst claw after my boss. Guess which one I wave with.
+
+## banter
+I can hear you breathing. It's either love or stairs.
+I've got a good feeling about this. Oh no. That's wind.
+When was the last time you blinked? Or washed?
+I'd give you a medal, but you'd drop it.
+Is somebody watching you play? Tell them I'm sorry.
+My last player got to the top in four minutes. I miss him.
+I've made some awful decisions, and one of them is steering me right now!
+You drive me wild. Mostly into walls.
+I told my mum about you. She lit a candle.
+Left! No, my left! You know what? Surprise me.
+Relax. I've done this loads of times. I've died loads of times.
+Your driving test must've been a pity pass.
+If you drop me, I'm haunting your bathroom.
+Hear me out. What if we just punched the soup?
+I've been ghosted by better players.
+
+## laugh
+Heh heh heh heh!
+Ha ha! Oh, that's awful. Ha ha ha!
+Ha ha ha!
+Ha ha ha ha ha!
+Hee hee hee!
+Ha ha ha! Gets me every time.
+Bwa ha ha ha!
+Ah ha ha ha!
+Ha ha ha! Oh, I'm good.
+Hee hee hee! I've still got it.
+Ha ha ha ha! Write that one down!
+Hee hee! I've been saving that one.
+Ha ha ha! Even my legs are laughing.
+Hee hee hee hee!
+Ah ha ha! Too good!
+
+## crowd
+I've had warmer receptions in a freezer.
+Somebody cough, so I know you're alive.
+Nothing? That one took me a week.
+
+## start
+Don't touch anything. I've licked most of it.
+Ten legs, no plan. Let's go!
+If anybody asks, we were never here.
+I left the oven on. No, wait. The chef did. I'm in it!
+Right. Cardio.
+Who puts a tower in soup?
+
+## daily
+The whole world's climbing this one. Try not to embarrass me.
+Everyone on Earth is climbing this one. Smile!
+
+## dayup
+Stick a fork in me, I'm done! No! Don't! Figure of speech!
+The whole world climbed this one. But who did it sideways? Me!
+
+## feat
+I've peaked! Quick, somebody take a photo!
+Somebody write this down. I was brilliant!
+
+## hot
+Is it hot in here or is it dinner?
+
+## gull
+I've eaten bigger than you in a bun!
+I hope your eggs get scrambled!
+I'm telling the pigeons!
+Not the face!
+Chip thief!
+
+## urchin
+Right in the toes. All ten.
+
+## cog
+My lucky dent!
+
+## pan
+Pan-demonium!
+
+## soup
+Worst spa ever!
+HOT! Hot hot hot!
+Nope! Nope nope nope!
+
+## chef
+Come on, then, Captain Ladle!
+Come get some, soup boy!
+I'm off the menu, pal!
+
+## order
+Right in the croutons!
+Put that in your cookbook!
+Taste my tiny feet!
+
+## stomp
+Enjoy the trip, chicken nugget!
+Later, bird brain!
+Ooh, bouncy! Same time tomorrow?
+No chips for you!
+Air traffic control!
+
+## spring
+Holy craaab!
+I regret nothing!
+
+## close
+I saw a crouton up there!
+
+## rave
+Ten left feet, zero shame!
+
+## floor
+New floor, same smell. Is it you?
+I can see my rock from here!
+
+## low
+I'm one bad jump from a bread bowl!
+One heart left! Don't you dare sneeze!
+Tell my mum I was tall.
+
+## idle
+Is that it? I was just getting warm.
+My legs have legs. Use them.
+
+## shell
+Shiny! Get in my pocket!
+Finders, pinchers!
+
+## gold
+Golden nugget!
+
+## power
+Science!
+
+## boiled
+Tell Linda I never liked her lasagne!
+Oh good. I'm a starter. Mum'll be so proud.
+
+## die
+Ow. My everything.
+I was two weeks from retirement!
+
+## win
+Somebody get the light. Oh. That was me.
+
+## buy
+Does this make my claw look bigger?
+Do I look rich? Be honest.
+
+## roast
+You make the soup look like the professional here.
+I've met barnacles with better reflexes.
+Are you steering with your elbows?
+Is your screen on? Just checking.
+
+## fall
+Up! It's the one without the soup!
+You missed. The ledge was huge.
+
+## stuck
+There's a snail overtaking us. He winked at me.
+Same ledge again? Shall we hang curtains?
+
+## clumsy
+Is there anything in this tower you haven't hit me with?
+Stop hitting things with my face!
+You're collecting bruises. Mine!
+
+## flop
+The chef didn't even get to salt me.
+
+## quick
+I blinked, and I was broth!
+I've had baths that took longer. And they were soup.
+Speedrun! Wrong direction.
+
+## again
+The same spot! They'll put up a plaque.
+
+## retry
+You again? I'd only just got dry.
+I've forgiven you. I've also written it all down.
+
+## lead
+Eat my bubbles, yesterday!
+Boo! Ha! I scared a ghost!
+
+## trail
+We're losing to a memory!
+
+## flag
+First at the flag! Ghosts can't hold flags anyway.
+
+## lag
+Second place. Out of you and you.
+
+## poof
+Into the soup. Typical me.
