@@ -1,10 +1,11 @@
 // Makes the copy of the game for Poki:   node tools/poki.mjs
+// Or the same game for a website of its own, without Poki's script and hidden from search engines:   node tools/poki.mjs web
 // It writes poki/crab-tower-poki.zip and touches nothing else, so the website stays as it is. Poki is for all ages. So here he only
 // says what stands in tools/poki/lines.txt, and nobody is asked for their age. Poki lets a game talk to no other server, so there are no
 // games with friends, nothing is kept for playing without internet, and there is no installing. tools/poki/poki.js talks to Poki.
 import {readFileSync,readdirSync,writeFileSync,mkdirSync,rmSync,cpSync,statSync,existsSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {join} from 'node:path';import vm from 'node:vm';
-const HERE=fileURLToPath(new URL('..',import.meta.url)),OUT=join(HERE,'poki'),TO=join(OUT,'game');
-rmSync(TO,{recursive:true,force:true});rmSync(join(OUT,'crab-tower-poki.zip'),{force:true});mkdirSync(join(TO,'voice'),{recursive:true});
+const HERE=fileURLToPath(new URL('..',import.meta.url)),OUT=join(HERE,'poki'),WEB=process.argv[2]==='web',ZIP=WEB?'crab-tower-family.zip':'crab-tower-poki.zip',TO=join(OUT,WEB?'web':'game');
+rmSync(TO,{recursive:true,force:true});rmSync(join(OUT,ZIP),{force:true});mkdirSync(join(TO,'voice'),{recursive:true});
 for(const f of['index.html','font.css','style.css','logo.png','js','web'])cpSync(join(HERE,f),join(TO,f),{recursive:true,filter:f=>!f.endsWith('.DS_Store')});
 mkdirSync(join(TO,'icons'));cpSync(join(HERE,'icons/icon-32.png'),join(TO,'icons/icon-32.png'));cpSync(join(HERE,'tools/poki/poki.js'),join(TO,'web/poki.js'));
 
@@ -49,12 +50,16 @@ change('js/ui.js',["$('mrace').hidden=false;","$('mrace').hidden=true;"],["rows.
 swap('js/feats.js',"  ['race','Fastest Claws'",'].map(([id,name,text,pts,n,now])','');
 swap('js/privacy.js','const POLICY=','function papers(){',`const POLICY={date:'28 December 2026',parts:[
   ['In this browser','Your scores, pearls, outfits, goals, achievements, settings and a recording of your best climb are kept in this browser, on this device only. The game itself sends them to nobody.'],
-  ['Poki','The game runs on Poki. Poki shows the advertisements and handles them under its own privacy policy.'],
+  ${WEB?"['The website','No ads and no tracking. As on any website, the company that runs the web server sees the internet address of your device and which browser you use, and handles them under its own privacy policy.']":"['Poki','The game runs on Poki. Poki shows the advertisements and handles them under its own privacy policy.']"},
   ['Deleting your data','{erase} deletes everything the game has stored about you and your climbs in this browser.'],
   ['Good to know','The crab\\'s voice is computer-made and copies no real person.']
 ]};
 `);
 change('js/privacy.js',["parts=[...POLICY.parts,['Contact',POLICY.ask]];",'parts=POLICY.parts;']);
+
+if(WEB){
+  change('web/poki.js',["document.head.append(tag);",'']);change('index.html',['<meta name="theme-color"','<meta name="robots" content="noindex">\n<meta name="theme-color"']);writeFileSync(join(TO,'.nojekyll'),'');
+}
 
 /* ---------- a last look ---------- */
 // Notes that fill a row of their own stay at home: some of them talk about the website and its grown-up jokes.
@@ -63,5 +68,5 @@ const all=readdirSync(TO,{recursive:true}).filter(f=>statSync(join(TO,f)).isFile
 const NO=/fuck|shit|\barse|\bass\b|bastard|bitch|bollock|\bpiss|wank|\btits?\b|bloody|\bcrap\b|\bdamn|filth|\bsex|porn|naked|adult|\bswear|\bbeer|\bpub\b|\bdrunk|\bwine\b|cigar|peerjs\.com|cloudflare|github|18 or over/i;
 for(const f of all.filter(f=>/\.(js|html|css)$/.test(f)))readFileSync(join(TO,f),'utf8').replace(/url\(data:[^)]*\)/g,'').split('\n').forEach((row,i)=>{const m=NO.exec(row.replace(/save\.adult|\badult:0|#adults/g,''));if(m)throw Error(`not for Poki: "${m[0]}" in ${f}, line ${i+1}`)});
 if(size>8e6)throw Error(`too much for Poki: ${(size/1e6).toFixed(1)} MB`);
-execFileSync('zip',['-qrX','../crab-tower-poki.zip','.'],{cwd:TO});
-console.log(`poki/crab-tower-poki.zip: ${all.length} files, ${(size/1e6).toFixed(1)} MB, ${Object.values(lines).flat().length} lines`+(mute.length?`, without a voice: ${mute.join(' | ')}`:''));
+execFileSync('zip',['-qrX','../'+ZIP,'.'],{cwd:TO});
+console.log(`poki/${ZIP}: ${all.length} files, ${(size/1e6).toFixed(1)} MB, ${Object.values(lines).flat().length} lines`+(mute.length?`, without a voice: ${mute.join(' | ')}`:''));

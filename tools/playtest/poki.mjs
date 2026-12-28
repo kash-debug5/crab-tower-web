@@ -1,6 +1,7 @@
 // The copy for Poki, with a stand-in for Poki's own script: node tools/poki.mjs && node tools/playtest/poki.mjs
+// And the one for a website of its own:                     node tools/poki.mjs web && node tools/playtest/poki.mjs web
 import {browser,nap,SHOTS} from './browser.mjs';import {createServer} from 'node:http';import {readFileSync,existsSync,readdirSync} from 'node:fs';import {join} from 'node:path';import {fileURLToPath} from 'node:url';
-const HERE=fileURLToPath(new URL('../..',import.meta.url)),GAME=join(HERE,'poki/game'),TYPES={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',png:'image/png',m4a:'audio/mp4'},lost=[];let bad=0,n=0;
+const HERE=fileURLToPath(new URL('../..',import.meta.url)),WEB=process.argv[2]==='web',GAME=join(HERE,WEB?'poki/web':'poki/game'),TYPES={html:'text/html; charset=utf-8',js:'text/javascript',css:'text/css',png:'image/png',m4a:'audio/mp4'},lost=[];let bad=0,n=0;
 const ok=(what,yes,more='')=>{n++;if(!yes)bad++;console.log(yes?'  ok   ':'  BAD  ',what,yes?'':more)};
 const FAKE=`window.said=[];window.PokiSDK={init:()=>window.blocked?Promise.reject():Promise.resolve(),gameLoadingFinished(){said.push('loaded')},gameplayStart(){said.push('start')},gameplayStop(){said.push('stop')},
   commercialBreak(f){said.push('ad');f();return new Promise(r=>{window.over=()=>{said.push('over');r()}})}};`;
@@ -43,5 +44,11 @@ async function phone(){
   await nap(300);await p.tap(...await p.mid('bj'),150);ok('and a touch counts as playing',(await said(p)).endsWith('start'),await said(p));await quit(p);
   const h=await b.page(at+'host',{apart:true,w:900,h:600});await nap(2500);await h.cmd('Input.dispatchMouseEvent',{type:'mouseWheel',x:400,y:200,deltaX:0,deltaY:400});await nap(400);ok('the page around it does not scroll',await h.run('scrollY')===0,await h.run('scrollY'));await h.close();
 }
-try{await Promise.all([whole(),lines(),bare(),phone()])}catch(e){ok('it ran to the end',false,e.stack)}
+async function site(){
+  const p=await b.page(at,{apart:true,w:1280,h:720,before:SPY});ok('it opens',await enter(p));await p.press('Enter');ok('a climb starts',await p.until("G.mode==='play'")>=0);await p.press('ArrowRight',300);
+  await p.run('G.hearts=1;p.inv=0;p.bub=false;G.rave=G.frost=0;hurt(1,"gull")');await p.until("G.mode==='dead'",9000);await p.run("$('again').click()");ok('and the next one without an advertisement',await p.until("G.mode==='play'")>=0);
+  ok("Poki's script is not there",await p.run("!window.PokiSDK&&![...document.scripts].some(q=>/poki\\.com/.test(q.src))"));await p.run("home();sheet('privacy')");ok('the privacy page is about the website',await p.run("!/Poki|adult/.test($('policy').textContent)"));
+  const far=await p.run("[...calls,...performance.getEntriesByType('resource').map(q=>q.name).filter(q=>!q.startsWith(location.origin)&&!/^(data|blob):/.test(q))].join()");ok('it reaches nobody else',far==='',far);await quit(p);
+}
+try{await Promise.all(WEB?[site(),lines()]:[whole(),lines(),bare(),phone()])}catch(e){ok('it ran to the end',false,e.stack)}
 ok('nothing is missing',!lost.length,lost.slice(0,5).join());b.close();s.close();console.log(bad?`${bad} of ${n} WRONG`:`all ${n} fine`,SHOTS);setTimeout(()=>process.exit(bad?1:0),600);
