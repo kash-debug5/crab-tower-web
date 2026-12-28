@@ -14,16 +14,18 @@ const web=(()=>{
     c=fetch(`voice/${name}.m4a`,later?{priority:'low'}:{}).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()});c.catch(()=>clips.delete(name));
     clips.set(name,c);if(clips.size>150)clips.delete(clips.keys().next().value);return c;
   }
-  let turn=0,stop=()=>{},later;
+  let turn=0,held=false,stop=()=>{},wait=()=>{},later;
   // Says one or more lines, one per row, and cuts off whatever he was saying. An empty text just stops him.
   async function say(text){
-    const mine=++turn,lines=text.split('\n').filter(Boolean);stop();stop=()=>{};if(!lines.length||document.hidden)return;
+    const mine=++turn,lines=text.split('\n').filter(Boolean);stop();stop=wait=()=>{};held=false;if(!lines.length||document.hidden)return;
     for(const line of lines){
       const sound=await Promise.race([load(line).catch(e=>e.message==='404'?'':null),new Promise(r=>setTimeout(r,3500))]);if(mine!==turn)return;
       const said=sound&&await play(sound);if(mine!==turn)return;if(!said)return speechless(line,local||sound==='');
     }
     spoken();setTimeout(stock,400);
   }
+  // A pause stops him in the middle of a word. Afterwards he goes on from there.
+  function hold(on){held=!!on;wait()}
   // No recording, because there is no internet or the browser cannot play it: for a while the game goes on as it does without a
   // voice, with a blip for every other letter. If only this line has none yet, he has his voice back for the next one.
   function speechless(line,only){
@@ -35,9 +37,15 @@ const web=(()=>{
   const load=async line=>local?`voice/${nameOf(line)}.m4a`:ac.decodeAudioData((await get(line)).slice(0));
   const play=sound=>new Promise(done=>{                                      // tells whether it could be heard
     const yes=()=>done(true),no=()=>done(false);
-    if(local){player.src=sound;player.onended=yes;player.onerror=no;stop=()=>player.pause();player.play().catch(no);return}
-    const s=ac.createBufferSource();s.buffer=sound;s.connect(ac.destination);s.onended=yes;stop=()=>{s.onended=null;try{s.stop()}catch(e){}};
-    if(ac.state==='running')s.start();else Promise.race([ac.resume(),new Promise(r=>setTimeout(r,400))]).then(()=>ac.state==='running'?s.start():no(),no);
+    if(local){player.src=sound;player.onended=yes;player.onerror=no;stop=()=>player.pause();wait=()=>{if(held)player.pause();else player.play().catch(no)};return wait()}
+    let now=null,from=0,since=0,over=false;
+    const start=()=>{
+      if(now||held||over)return;const s=ac.createBufferSource(),loud=ac.createGain();s.buffer=sound;s.connect(loud).connect(ac.destination);s.onended=yes;since=ac.currentTime;s.start(0,from);now={s,loud:loud.gain};
+    },halt=()=>{                                                             // a very quick fade, because a sound that just ends makes a click
+      if(!now)return;const{s,loud}=now,t=ac.currentTime;now=null;from=Math.max(0,from+t-since-.15);s.onended=null;loud.setTargetAtTime(0,t,.015);s.stop(t+.08);
+    };
+    stop=()=>{over=true;halt()};
+    wait=()=>{if(held)halt();else if(ac.state==='running')start();else Promise.race([ac.resume(),new Promise(r=>setTimeout(r,400))]).then(()=>ac.state==='running'?start():no(),no)};wait();
   });
   // He takes his lines from shuffled piles, so the next line of every pile is known. It is fetched while nothing else needs the
   // connection, and he never has to wait for his voice.
@@ -67,7 +75,7 @@ const web=(()=>{
   }
 
   /* ---------- the bridge ---------- */
-  let ready=false;const voice={postMessage:say},app={say:voice,ready:{postMessage(){ready=true;stock()}}};
+  let ready=false;const voice={postMessage:say},app={say:voice,hold:{postMessage:hold},ready:{postMessage(){ready=true;stock()}}};
   if(fingers&&navigator.vibrate)app.haptic={postMessage:k=>{if(me.begun)navigator.vibrate({light:8,medium:15,heavy:28}[k]||[12,50,22])}};
   window.crabBridge=app;
 
@@ -178,7 +186,12 @@ const web=(()=>{
   // Phones and other tabs may take the sound away at any time. The next press brings it back.
   const wake=()=>{if(!gone)return;if(!me.begun)rouse();else if(ac&&!save.mute&&ac.state!=='running')ac.resume().catch(()=>{})};
   for(const t of['pointerup','touchend','keydown'])addEventListener(t,wake,true);
-  document.addEventListener('visibilitychange',()=>{if(!gone)return;if(document.hidden){hush();ac?.suspend().catch(()=>{})}else if(ac)wake()});
+  const front=()=>{if(!document.hidden&&G.mode!=='pause')holdOn(false)};
+  document.addEventListener('visibilitychange',()=>{
+    if(!gone)return;if(document.hidden){holdOn(true);ac?.suspend().catch(()=>{});return}
+    if(!ac||save.mute)return front();
+    wake();Promise.race([ac.resume(),nap(1500)]).then(front,front);           // he goes on where he stopped, as soon as there is sound again
+  });
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();me.offer=e;if(typeof view!=='undefined'&&view==='set')settings()});
   addEventListener('appinstalled',()=>{me.offer=null});
   // Once the game is here it also starts without internet (see sw.js). While working on the game on this computer that would only be in the way.

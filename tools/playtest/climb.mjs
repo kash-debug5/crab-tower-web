@@ -55,7 +55,7 @@ const T={
       hurt=H0;return[delay+'s',G.mode,Math.round(T)+'s','tries '+tries,'score '+(G.score||0),'pearls '+G.got.size,'shells '+(G.shells?.size||0),JSON.stringify(at)].join(' | ')};
     return[.3,.7,1.1].flatMap(d=>[0,1.9].map(s=>run(d,s))).join('\\n')})()`,
 };
-const ask=process.argv.slice(2).map(Number);
+const ask=process.argv.slice(2).map(Number).filter(Boolean);
 if(process.env.ONE){
   const N=ask[0],go=k=>load()(T[k].replace(/\bN\b/g,N)),l=JSON.parse(go('ledges')),c=go('climb').split('\n'),bad=[...l.bad.filter(q=>parseInt(q.split(' ').pop())<50),...l.noSafe.map(q=>'no safe place at '+q),...l.shells.split(',').filter(q=>q!=='ok'),...c.slice(0,4).filter(q=>!q.includes('| won |'))];
   console.log((bad.length?'  BAD  ':'  ok   ')+`tower ${N}: ${l.ledges} ledges, hardest ${Math.round(l.min*100)}%, average ${Math.round(l.avg*100)}%, lives `+c.map(q=>/tries (\d+)/.exec(q)[1]).join(' ')+', seconds '+c.map(q=>/(\d+)s \|/.exec(q.slice(5))[1]).join(' ')+(bad.length?'\n         '+bad.join('\n         '):''));process.exitCode=bad.length?1:0;

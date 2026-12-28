@@ -22,7 +22,7 @@ function ui(m){
   G.mode=m;const live=m==='play';
   $('hud').hidden=$('sub').hidden=$('ga').hidden=!live;$('title').hidden=m!=='title';$('end').hidden=live||m==='title';$('pad').hidden=!(live&&touch);
   if(!live){K.l=K.r=K.j=K.d=false;lit();hint('');toast('');note('')}
-  if(m!=='dead'&&m!=='play')hush();
+  if(m==='pause')holdOn(true);else if(m==='play')holdOn(false);else if(m!=='dead')moveOn();
   if(m==='title'){talk.next=1.6;title();if(arrived)rank('title');if(club.state==='in'&&!club.place&&club.share)fetchRanks('world')}else if(m==='play')rank('climb');
 }
 // the five best scores, with this run marked
@@ -42,7 +42,7 @@ function title(){
 let view='';
 function sheet(v){
   if(view==='race'&&v!=='race')quit();
-  view=v;$('sheet').hidden=!v;$('title').hidden=!!v||G.mode!=='title';hush();sfx.tap();if(!v)return title();
+  view=v;$('sheet').hidden=!v;$('title').hidden=!!v||G.mode!=='title';moveOn();sfx.tap();if(!v)return title();
   for(const k of['day','crab','goals','race','scores','set','privacy'])$('v-'+k).hidden=k!==v;
   $('sh').textContent={day:'Daily',crab:'My crab',goals:'Goals',race:'Friends',scores:'Scores',set:'Settings',privacy:'Privacy'}[v];$('purse').hidden=!['day','crab','goals'].includes(v);wealth();
   if(v==='crab'){look={...save.wear};rack()}
@@ -125,11 +125,11 @@ function answer(ok){
 /* ---------- a climb from start to finish ---------- */
 function panel(h,txt,stats,btn,alt){$('over').hidden=!alt;$('over').textContent=alt||'';$('list').hidden=$('gl').hidden=true;$('eh').textContent=h;$('ep').textContent=txt;$('stats').textContent=stats;$('stats').hidden=!stats;$('again').textContent=btn;$('again').disabled=false;$('home').textContent='Home'}
 function start(run){
-  audio();newRun(run);newTrail();ui('play');hush();
+  audio();moveOn();newRun(run);newTrail();ui('play');
   const first=ghost.q&&save.met<3;if(first){save.met++;store()}
   toast(first?'Race your\nghost!':G.day?'Daily\ntower':G.cp?ZONES[G.cp]:`Tower ${G.n}\n${G.n===3?'It gets hot':Object.keys(G.tw).length?TWISTS[Object.keys(G.tw)[0]]:SOUPS[(G.n-1)%5].name}`);
   freshStart();talk.quiet=0;talk.next=6;const again=flub.bad&&!run;flub.bad='';
-  quip(G.day?'daily':ghost.q&&(first||Math.random()<.25)?'meet':again?'retry':G.n>2&&!G.cp?'hot':'start',first||again?1:.8);document.activeElement?.blur();
+  quip(G.day?'daily':ghost.q&&(first||Math.random()<.25)?'meet':again?'retry':G.n>2&&!G.cp?'hot':'start',first||again?1:.8,true);document.activeElement?.blur();
 }
 const earned=()=>{if(!acting)feats();return(G.earned?`\nPearls +${G.earned}`:'')+(G.won.length?`\nGoals done ${G.won.length}`:'')+(G.cups?`\nAchievements ${G.cups}`:'')};
 function lose(){
@@ -146,7 +146,7 @@ function sink(){
   p.dead=2;p.on=null;p.vx=0;G.pan=G.gey=null;G.soup=Math.max(TOP+26,Math.min(-18,(p.gy??p.y)+34));G.cam=camGoal();sfx.plop();burst(p.x,G.soup,16,['#fff3d9','#ffe3a0'],60,60);talk.last='';
 }
 function win(){
-  if(G.day)return dayOver(true);
+  talk.quiet=9;if(G.day)return dayOver(true);                        // he saves his breath for the lamp
   const heart=G.hearts*300,tower=1000*G.n;add(heart+tower,undefined,0,'',true);count('lamp');count('tower',G.n+1,true);save.sum.lamps++;outshine();
   const haunted=ghost.slain?ghostNews():'',hat=bank();save.run={...runState(),n:G.n+1,cp:0,got:[],shells:[],topm:0,ease:1};store();
   const next=twists(G.n+1),what=Object.keys(next).find(k=>!G.tw[k])||Object.keys(next)[0];
@@ -154,7 +154,7 @@ function win(){
 }
 // He dances at the lamp, and the panel waits until it is lit.
 function limelight(){
-  p.vx=0;sfx.win();buzz('success');ui('won');boast();$('end').hidden=true;setTimeout(()=>{if(G.mode==='won'){$('end').hidden=false;focusLater('again');say(line(G.day?'dayup':'win'))}},1600);
+  p.vx=0;sfx.win();buzz('success');ui('won');boast();$('end').hidden=true;setTimeout(()=>{if(G.mode==='won'){$('end').hidden=false;focusLater('again');soon(G.day?'dayup':'win')}},1600);
 }
 function pause(){if(race.on)return raceMenu(true);if(G.mode==='play'&&!p.dead){panel('Paused',`${G.day?'Daily tower':'Tower '+G.n}, ${ZONES[p.y<TOP+2?ZN:zone()].toLowerCase()}`,`${num(G.score)} points\nShells ${G.shells.size} of 3`,'Keep climbing',G.day?'Start over':'New climb');$('gl').hidden=!G.open.length;$('gl').innerHTML=goalRows(G.open,G.tally);store();ui('pause');focusLater('again')}}
 // clears the screen for the dying scene
@@ -175,7 +175,7 @@ $('again').onclick=()=>{
   else if(G.mode==='won')start(save.run);
 };
 $('mcrab').onclick=()=>sheet('crab');$('mgoals').onclick=()=>sheet('goals');$('mrace').onclick=()=>sheet('race');$('mtops').onclick=()=>sheet('scores');$('mrank').onclick=()=>{board='world';sheet('scores')};$('mset').onclick=()=>sheet('set');$('shut').onclick=back;
-$('buy').onclick=()=>{const k=PARTS[tab][0];if(buy(k,look[k])){sfx.buy();buzz('success');doll.rig.cheer=1;say(line('buy'));rack()}else sfx.no()};
+$('buy').onclick=()=>{const k=PARTS[tab][0];if(buy(k,look[k])){sfx.buy();buzz('success');doll.rig.cheer=1;soon('buy');rack()}else sfx.no()};
 const halt=()=>race.on?raceMenu(!race.menu):G.mode==='pause'?ui('play'):pause();
 $('pz').onclick=()=>{halt();$('pz').blur()};
 $('open').onclick=()=>{sfx.tap();race.state==='room'?startRace():openRoom()};$('other').onclick=other;$('invite').onclick=()=>{sfx.tap();invite()};$('dub').onclick=()=>{sfx.tap();save.name=(save.name+1)%NAMES.length;store();lobby()};
@@ -389,7 +389,7 @@ async function rehearsal(until){
       ()=>{ui('title');sheet('goals')},()=>{aim=1;goalsPage()},()=>sheet('day'),()=>sheet('race'),()=>sheet('scores'),()=>sheet('set'),()=>sheet('privacy'),()=>{sheet('crab');rehearse(.02)},...[1,2,3].map(k=>()=>{tab=k;rack();rehearse(.02)})];
   acting=true;if(ac)out=ac.createGain();                                    // the sounds go nowhere
   try{for(const act of acts){if(arrived||performance.now()>until)break;act();draw();hud();await next()}}catch(e){console.error(e)}
-  tab=aim=0;sheet('');out=loud;for(const k in save)delete save[k];Object.assign(save,JSON.parse(keep));hint('');toast('');note('');ghost.q=null;talk.on=talk.busy=false;$('say').hidden=true;look=null;chunks.clear();acting=false;
+  tab=aim=0;sheet('');out=loud;for(const k in save)delete save[k];Object.assign(save,JSON.parse(keep));hint('');toast('');note('');ghost.q=null;Object.assign(talk,{on:false,busy:false,held:false,fun:false,hold:0,ask:null,due:null});$('say').hidden=true;look=null;chunks.clear();acting=false;
 }
 function boot(){
   icons();size();feats(true);newRun(save.run);atGround();ui('title');

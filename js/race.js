@@ -116,7 +116,7 @@ function farewell(q){
 }
 const leaves=q=>{if(race.on&&!race.done&&!q.bench)toast(nameOf(q)+' left')};
 // He says something in the waiting room, where there is no bubble, so his words go on the page.
-function brag(k){say(line(k));race.quote=talk.s;lobby()}
+function brag(k){soon(k,false,99,()=>{race.quote=talk.s;lobby()});lobby()}
 function loiter(dt){if(race.state==='room'&&race.host&&race.crew.length<2&&(talk.next-=dt)<=0){talk.next=16;brag('alone')}}
 // A phone that falls asleep loses the line, so its screen stays on while friends are around.
 let lantern=null;
@@ -226,13 +226,13 @@ function startRace(){
 }
 // Everybody lines up on the same floor of the same tower. A race has no chef, no score and no twists, and leaves the player's own climb alone.
 function setOff(n,cp,order){
-  view='';$('sheet').hidden=true;hush();audio();const y=-cp*ZH;
+  view='';$('sheet').hidden=true;moveOn();audio();const y=-cp*ZH;
   newRun({n,cp,time:0,got:[],shells:[0,1,2],score:0,topm:-y/10,id:0});
   Object.assign(G,{t:T0,open:[],goal:0,beat:false,far:{n:0,m:0},tw:{},wait:0,soup:y+(cp?170:60)});Object.assign(level.boss,{st:'gone',hp:0,fy:999});
   for(const q of race.crew)q.bench=!order.includes(q.id);roll();
   Object.assign(race,{on:true,done:false,menu:false,busy:false,n,count:READY,tick:0,quiet:0,soup:G.soup,frost:0,claims:[],verdict:0,claimed:false,winner:-1,place:1,last:level.pl.find(l=>l.y===y),yell:null});$('yell').hidden=true;
   order.forEach((id,i)=>{const q=id===race.me?p:crabNo(id);Object.assign(q,{x:88+(i-(order.length-1)/2)*26,y,on:race.last});if(q!==p)Object.assign(q,{vx:0,vy:0,dead:0,inv:0,log:[],raw:null,lag:null,behind:BEHIND[0],jitter:0,quiet:0,f:1,ahead:false,still:false,rig:newRig(),trace:[]})});
-  ui('play');G.cam=camGoal();toast('Get ready');say(line('ready'));talk.next=5;
+  ui('play');G.cam=camGoal();toast('Get ready');soon('ready');talk.next=5;
 }
 // What the others need to know about this crab, 20 times a second. The last number is the ledge he stands on.
 const ON=1,STILL=2,DEAD=4,BUBBLE=8,HURT=16,RAVE=32,LEFT=64,RIGHT=128,BOOST=256,MOUTH=512,LAUGH=1024;
@@ -259,7 +259,7 @@ function follow(q,dt){
   else if(!b&&!(f&DEAD)){const e=clamp(T-a.t,0,.15);x=clamp(x+a.vx*e,L0+8,R0-8);if(!(f&ON))y+=a.vy*e}
   if(f&ON&&l?.type==='move')x+=l.x-l.cx-Math.sin(T*l.sp+l.ph)*l.r;                            // he rides the ledge as it is drawn here
   if(was&ON&&!(f&ON)&&a.vy<-100)r.sv-=6;if(!(was&ON)&&f&ON){r.sv+=clamp(q.vy*.035,0,9);r.spin=0}if(f&BOOST&&!(was&BOOST))r.spin=1;
-  if(f&DEAD&&!(was&DEAD)&&quip('sunk',.75,true))talk.fun='laugh';
+  if(f&DEAD&&!(was&DEAD))quip('sunk',.75,true,'laugh');
   if(f&ON&&l?.type==='crumble'&&!l.t&&!l.gone)l.t=.001;
   Object.assign(q,{x,y,f,vx:a.vx,vy:a.vy,on:!!(f&ON),still:!!(f&ON&&f&STILL),bub:!!(f&BUBBLE),inv:f&HURT?1:0,rave:!!(f&RAVE),grip:f&LEFT?-1:f&RIGHT?1:0,look:Math.abs(a.vx)>8?Math.sign(a.vx):0,dead:f&DEAD?q.dead+dt:0,mouth:!!(f&MOUTH)});
   q.face=q.look||q.face;q.walk+=Math.abs(q.vx)*.16*dt;r.laugh=f&LAUGH?Math.max(r.laugh,.2):0;
@@ -269,7 +269,7 @@ function follow(q,dt){
 function together(dt){
   if(G.mode!=='play'){
     for(const q of race.others)pose(q,dt);
-    if(race.show>0&&(race.show-=dt)<=0){$('end').hidden=false;focusLater('again');race.winner===race.me?tell(line('first')):say(line('last'))}      // first the podium, then the list
+    if(race.show>0&&(race.show-=dt)<=0){$('end').hidden=false;focusLater('again');race.winner===race.me?soon('first','laugh'):soon('last')}      // first the podium, then the list
     return;
   }
   for(const q of race.others)follow(q,dt);
@@ -331,7 +331,7 @@ function finale(order,wins){
   for(const w of wins)if(Array.isArray(w)&&crabNo(w[0]))crabNo(w[0]).wins=whole(w[1],1e4);
   Object.assign(race,{done:true,menu:false,winner:order[0],order,yell:null});$('yell').hidden=true;G.pops.length=0;G.freeze=G.rave=G.frost=0;
   order.forEach((id,i)=>Object.assign(id===race.me?p:crabNo(id),{x:[88,58,118,30][i],y:TOP,vx:0,vy:0,on:roof,dead:0,inv:0,bub:false,rave:false,grip:0,still:false,look:0,face:1,cap:null,boost:false,mouth:false,trace:[]}));
-  const found=G.earned;if(mine){earn(20);save.sum.wins++}store();hush();mine?sfx.win():sfx.flag();buzz('success');ui('won');$('end').hidden=true;G.cam=Math.min(G.cam,camGoal()+H);
+  const found=G.earned;if(mine){earn(20);save.sum.wins++}store();mine?sfx.win():sfx.flag();buzz('success');ui('won');$('end').hidden=true;G.cam=Math.min(G.cam,camGoal()+H);
   panel(mine?'You win!':nameOf(crabNo(order[0]))+' wins!',mine?'The lamp is yours!':short>0?`You were ${short} m away`:'So close!',`${Math.floor(time/60)}:${String(Math.floor(time%60)).padStart(2,'0')} to the lamp`+(mine?'\nWinner +20 pearls':'')+(found?`\nPearls found +${found}`:''),'');results();
   race.show=1.7;
 }
@@ -364,7 +364,7 @@ function yell(q,i){
 }
 function taunting(dt){
   if(race.count>0||race.menu||race.quiet>2.5||talk.quiet>0||p.dead||G.rave>0||(talk.next-=dt)>0)return;
-  talk.next=2+Math.random()*4;say(line('taunt'));talk.small=true;if(Math.random()<.35)talk.fun='laugh';
+  talk.next=2+Math.random()*4;say(line('taunt'));if(Math.random()<.35)talk.fun='laugh';
 }
 const standing=()=>{const near=race.others.filter(q=>q.ahead===race.place>1).sort((a,b)=>Math.abs(a.y-p.y)-Math.abs(b.y-p.y))[0];const m=near?Math.round(Math.abs(near.y-p.y)/10):0;return near?`${nameOf(near)} ${m?near.ahead?'+':'-':''}${m} m`:''};
 // the friends' crabs, behind the player's own

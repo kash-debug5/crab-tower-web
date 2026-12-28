@@ -96,6 +96,9 @@ Write its address at the top of `js/meet.js`.
 Everything he says is in `js/jokes.js`, one line to a row. New lines appear at once, without a voice until you
 [record them](tools/record-voice/README.md).
 
+He always finishes a line. A remark on something that has just happened waits for its turn, and `FRESH` in `js/talk.js` says how many
+seconds it may wait. Only dying, a pause and the sound switch stop him, and after a pause he goes on where he stopped.
+
 After every change, run this before you put the game online:
 
 ```bash

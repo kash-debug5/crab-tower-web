@@ -10,13 +10,13 @@ const rank=ask=>native('rank',ask);
 // each Game Center player, so on a shared iPad nobody answers for anybody else.
 function share(yes){
   club.share=yes?1:-1;rank(yes?'yes':'no');club.lists={};badge();if(!yes)return;
-  if(best())rank('best '+best());boast();if(G.mode==='title')say(line('welcome'));
+  if(best())rank('best '+best());boast();if(G.mode==='title')soon('welcome');
 }
 function signedIn(news){
   const was=club.state;Object.assign(club,news,{away:false},was==='failed'&&news.state==='wait'&&{state:was});
   if(club.state==='in'&&was!=='in'){
     club.lists={};club.told={};boast();if(best()&&club.share>0)rank('best '+best());if(view!=='scores'&&club.share)fetchRanks('world');
-    if(club.joining&&G.mode==='title'&&club.share>0)say(line('welcome'));
+    if(club.joining&&G.mode==='title'&&club.share>0)soon('welcome');
   }
   if(club.state!=='out')club.joining=false;patience();badge();if(view==='scores')scores();if(view==='day')dayPage();
 }

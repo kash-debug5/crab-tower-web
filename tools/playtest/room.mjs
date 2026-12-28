@@ -15,8 +15,8 @@ await e.dial('111111');ok('a wrong code: it says so and keeps knocking',await e.
 await e.hit('other');ok('and the code can be changed',await e.state()==='dial'&&await e.run("race.typed==='111111'"));
 await e.press('Backspace');await e.press('Backspace');ok('Delete takes digits back',await e.run('race.typed')==='1111');
 await e.run("quit();sheet('')");await e.run("sheet('race')");
+await d.run("sheet('')");ok('one leaves, and the seat is free',await a.until('race.crew.length===3')>=0);
 await e.run(`(()=>{const d=new DataTransfer();d.setData('text','Race me! The code is ${code.slice(0,3)} ${code.slice(3)}.');dispatchEvent(new ClipboardEvent('paste',{clipboardData:d}))})()`);ok('a pasted message with the code works',await e.run(`race.typed==='${code}'`));
-await a.run('window.least=9;setInterval(()=>{least=Math.min(least,race.crew.length)},5);0');await d.run("sheet('')");ok('one leaves, and the seat is free',await a.until('least===3')>=0);      // the fifth is knocking already and may be very quick
 ok('so the fifth can come in',await e.until("race.state==='room'",12000)>=0,await a.crew());
 // a copied tab: the browser copies its memory as well
 {const mem=await b.run('JSON.stringify(Object.entries(sessionStorage))'),n=await a.run('race.crew.length');await e.run("sheet('')");await a.until('race.crew.length==='+(n-1));
