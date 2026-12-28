@@ -105,8 +105,8 @@ node tools/build.mjs
 It gives the files new version marks, so every browser gets the new version at the next visit. Two friends can only race each
 other with the same version. The game tells them to reload if theirs differ.
 
-To test races, the age check, zooming and the whole game on 45 kinds of phones, tablets and computers, run this. It needs Node 22
-or later and Google Chrome, and takes about nine minutes:
+To test the towers, races, the age check, zooming and the whole game on 45 kinds of phones, tablets and computers, run this. It needs Node 22
+or later and Google Chrome, and takes about ten minutes:
 
 ```bash
 node tools/playtest.mjs

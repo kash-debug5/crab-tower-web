@@ -1,5 +1,5 @@
 // Made by tools/build.mjs. Keeps the game in the browser, so that it starts at once and without internet.
-const CORE='crabtower-core-21393a2ca5',VOICE='crabtower-voice-289ae77e2c',FILES=[
+const CORE='crabtower-core-333432d05a',VOICE='crabtower-voice-289ae77e2c',FILES=[
  "./",
  "font.css?v=d6c35bceeb",
  "style.css?v=e7e2632b5a",
@@ -8,7 +8,7 @@ const CORE='crabtower-core-21393a2ca5',VOICE='crabtower-voice-289ae77e2c',FILES=
  "web/browser.js?v=6725014cd2",
  "js/core.js?v=b74f5410cf",
  "js/crab.js?v=5b6cb7dc30",
- "js/level.js?v=05d96c2739",
+ "js/level.js?v=4161cd5c6f",
  "js/state.js?v=88df295c0e",
  "js/sound.js?v=534af7bca9",
  "js/play.js?v=868064de94",
@@ -17,9 +17,9 @@ const CORE='crabtower-core-21393a2ca5',VOICE='crabtower-voice-289ae77e2c',FILES=
  "js/talk.js?v=796c00e0c9",
  "js/rank.js?v=9f90198465",
  "js/meet.js?v=307808c95e",
- "js/race.js?v=ffa2fb86e5",
- "js/ghost.js?v=16b48979d6",
- "js/daily.js?v=fcdff5cb56",
+ "js/race.js?v=5f8d268200",
+ "js/ghost.js?v=8316f86337",
+ "js/daily.js?v=7773a2e354",
  "js/feats.js?v=d3014a22cf",
  "js/privacy.js?v=f85698c84c",
  "js/ui.js?v=543024ad34",

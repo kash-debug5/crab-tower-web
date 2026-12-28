@@ -14,7 +14,7 @@ const BEHIND=[.12,.35];                      // friends are shown this many seco
 const race={state:'',host:false,me:0,crew:[],others:[],code:'',typed:'',past:'',again:false,link:0,nobody:false,misses:0,tally:new Map(),long:false,trouble:'',who:'',quote:'',knock:0,on:false,done:false,menu:false,n:0,count:0,tick:0,quiet:0,soup:0,frost:0,claims:[],verdict:0,claimed:false,winner:-1,order:[],show:0,place:1,last:null,yell:null};
 // Two devices can only race with the same towers and the same lines, so each sends this mark of its version along.
 let mark='';
-const version=()=>mark=mark||(()=>{let h=7;const s=JSON.stringify([SHOUTS,NAMES,[1,4,8].map(n=>build(n).pl)]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
+const version=()=>mark=mark||(()=>{let h=7;const s=JSON.stringify([SHOUTS,NAMES,LAYOUTS,[1,4,8,15,20].map(n=>build(n).pl)]);for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)})();
 const linked=()=>meet.able;
 const all=m=>meet.all(m),to=(link,m)=>meet.to(link,m);
 const crabNo=id=>race.crew.find(q=>q.id===id),nameOf=q=>q?NAMES[q.name]:'Your friend';

@@ -14,10 +14,12 @@ try{
   const was=window.nativeGhost||JSON.parse(localStorage.getItem(GHOST)||'null');
   const read=o=>o&&Number.isFinite(o.id)?{id:o.id,s:real(o.s,0,1e9),n:real(o.n,1,1e4),m:real(o.m,0,-TOP/10),w:dress(clothes(o.w)),won:o.won?1:0,
     legs:Object.fromEntries(Object.entries(o.legs||{}).filter(([k,v])=>/^\d+\.[0-3]$/.test(k)&&typeof v==='string'&&/^([\w-]{5})+!?$/.test(v)).slice(0,MANY))}:null;
-  if(was&&was.mark===MARK){ghost.best=read(was.best);ghost.run=read(was.run)}
+  if(was&&was.mark===MARK){
+    if(was.towers!==LAYOUTS)for(const o of[was.best,was.run])for(const k in o?.legs)if(parseInt(k)>10)delete o.legs[k];      // from when the towers after the tenth looked different
+    ghost.best=read(was.best);ghost.run=read(was.run)}
 }catch(e){}
 function keepGhost(){
-  if(acting)return;const s=JSON.stringify({mark:MARK,best:ghost.best,run:ghost.run});
+  if(acting)return;const s=JSON.stringify({mark:MARK,towers:LAYOUTS,best:ghost.best,run:ghost.run});
   if(bridge().ghost)return native('ghost',s);try{localStorage.setItem(GHOST,s)}catch(e){}
 }
 

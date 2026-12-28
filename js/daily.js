@@ -3,7 +3,7 @@
 // or in the soup, there are as many as you like, and the best one counts. The day changes at midnight UTC, together with the
 // daily leaderboard in Game Center. The big climb waits meanwhile, and neither its goals nor its ghost come along.
 const today=()=>Math.floor(Date.now()/864e5);
-const dayTower=d=>2+(d*7+Math.floor(d/11)*3)%11;                    // towers 2 to 12 take turns, and two days in a row never get the same
+const dayTower=d=>2+(d*7+Math.floor(d/19)*3)%19;                    // towers 2 to 20 take turns, and two days in a row never get the same
 const dayEase=n=>Math.min(1,1.9/pace(n));                           // the soup is never faster than in tower 5
 const reward=row=>5+Math.min(7,row)*5;                              // pearls for the first try of a day: 10, and more for every day in a row, up to 40
 // What this player did today. d: the day, row: how many days in a row, lit: whether the lamp was lit.
